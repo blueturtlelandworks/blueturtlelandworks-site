@@ -264,7 +264,7 @@ nav .btn{min-height:44px;padding:0 20px;font-size:14px;white-space:nowrap}
     <div class="eye">Pick your look</div>
     <h2>Your yard. <span class="hl">Your finish.</span></h2>
     <div class="tabs" role="tablist" id="tabs"></div>
-    <p class="also">Also available: brookstone, black slate, crimson, shell, fill dirt and colored mulch. Delivered, or delivered and installed. Real photos of the actual material we haul.</p>
+    <p class="also">Also available: brookstone, black slate, crimson, fill dirt and colored mulch. Delivered, or delivered and installed. Real photos of the actual material we haul.</p>
     <a class="btn solid" href="sms:+19413703998">Text a photo of your yard</a>
   </div>
 </div></section>
@@ -530,7 +530,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:80px 0 0;ov
 <script>
 {
 const $=id=>document.getElementById(id);
-const tk=['#57 Rock','River Rock','Rainbow River Rock','White Marble Chip','Salt & Pepper Granite','Tahitian Granite','Black Slate','Mulch','Fill Dirt','Sand','Shell','Shop Pads','Fire Pits','Junk Removal','Residential to Commercial'];
+const tk=['#57 Rock','River Rock','Rainbow River Rock','White Marble Chip','Salt & Pepper Granite','Tahitian Granite','Black Slate','Mulch','Fill Dirt','Sand','Shell','Lava Rock','Shop Pads','Fire Pits','Junk Removal','Residential to Commercial'];
 $('tick').innerHTML=[...tk,...tk].map(t=>`<span>${t}</span>`).join('');
 
 /* story */
@@ -553,7 +553,7 @@ function setScene(i){if(i===cur)return;cur=i;
 setScene(0);
 
 /* looks */
-const looks=[['River rock','Smooth, warm tones','img/f-river.jpg'],['Rainbow river rock','Mixed pastel pebbles','img/f-rainbow.jpg'],['#57 rock','Drives, paths, drainage','img/f-57.jpg'],['White marble chip','Bright and clean','img/f-marble.jpg'],['Salt & pepper granite','Bold speckled black and white','img/f-saltpepper.jpg'],['Tahitian granite','Rich pink and gray','img/f-tahitian.jpg'],['Sand','Paver base and leveling','img/f-sand.jpg'],['Mulch','Rich and natural','img/look-mulch.jpg']];
+const looks=[['River rock','Smooth, warm tones','img/f-river.jpg'],['Rainbow river rock','Mixed pastel pebbles','img/f-rainbow.jpg'],['#57 rock','Drives, paths, drainage','img/f-57.jpg'],['White marble chip','Bright and clean','img/f-marble.jpg'],['Salt & pepper granite','Bold speckled black and white','img/f-saltpepper.jpg'],['Tahitian granite','Rich pink and gray','img/f-tahitian.jpg'],['Shell','Classic Florida white','img/f-shell.jpg'],['Lava rock','Deep reds and browns','img/f-lava.jpg'],['Sand','Paver base and leveling','img/f-sand.jpg'],['Mulch','Rich and natural','img/look-mulch.jpg']];
 $('stage').insertAdjacentHTML('afterbegin',looks.map((l,i)=>`<img src="${l[2]}" alt="${l[0]} landscape bed" class="${i?'':'on'}" loading="lazy">`).join(''));
 $('tabs').innerHTML=looks.map((l,i)=>`<button role="tab" id="lt${i}" aria-selected="${!i}">${l[0]}<small>${l[1]}</small></button>`).join('');
 const limgs=[...$('stage').querySelectorAll('img')],ltabs=[...$('tabs').children];
@@ -561,7 +561,7 @@ function look(i){limgs.forEach((m,k)=>m.classList.toggle('on',k===i));ltabs.forE
 ltabs.forEach((b,i)=>b.addEventListener('click',()=>look(i)));look(0);
 
 /* calculator */
-const mats=[['#57 rock',1.4],['River rock',1.35],['Rainbow river rock',1.35],['White marble',1.4],['Salt & pepper',1.4],['Mulch',0],['Fill dirt',1.2],['Sand',1.35]];
+const mats=[['#57 rock',1.4],['River rock',1.35],['Rainbow river rock',1.35],['White marble',1.4],['Salt & pepper',1.4],['Shell',1.1],['Lava rock',0.5],['Mulch',0],['Fill dirt',1.2],['Sand',1.35]];
 let mi=0;
 $('mt').innerHTML=mats.map((m,i)=>`<button type="button" aria-pressed="${!i}">${m[0]}</button>`).join('');
 const mbs=[...$('mt').children];
