@@ -312,7 +312,7 @@ footer{background:#06090d;color:#8a99a7;font-size:15px}
 @media (max-width:720px){.callbar{display:flex}}
 
 /* Stone cards + yard strip */
-.mat-cards.stones{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mat-cards.stones{grid-template-columns:repeat(3,minmax(0,1fr))}
 .mat-cards.stones .ph{aspect-ratio:1/1}
 @media (max-width:900px){.mat-cards.stones{grid-template-columns:1fr 1fr}}
 .mat-cards.stones .mcard h3{font-size:28px}
