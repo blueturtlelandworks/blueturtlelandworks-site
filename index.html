@@ -530,7 +530,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:80px 0 0;ov
 <script>
 {
 const $=id=>document.getElementById(id);
-const tk=['#57 Rock','River Rock','Rainbow River Rock','White Marble Chip','Salt & Pepper Granite','Tahitian Granite','Black Slate','Mulch','Fill Dirt','Sand','Shell','Shop Pads','Fire Pits','Junk Removal','Residential to Commercial'];
+const tk=['#57 Rock','River Rock','Rainbow River Rock','White Marble Chip','Salt & Pepper Granite','Tahitian Granite','Black Slate','Mulch','Fill Dirt','Sand','Shell','Lava Rock','Shop Pads','Fire Pits','Junk Removal','Residential to Commercial'];
 $('tick').innerHTML=[...tk,...tk].map(t=>`<span>${t}</span>`).join('');
 
 /* story */
@@ -561,7 +561,7 @@ function look(i){limgs.forEach((m,k)=>m.classList.toggle('on',k===i));ltabs.forE
 ltabs.forEach((b,i)=>b.addEventListener('click',()=>look(i)));look(0);
 
 /* calculator */
-const mats=[['#57 rock',1.4],['River rock',1.35],['Rainbow river rock',1.35],['White marble',1.4],['Salt & pepper',1.4],['Mulch',0],['Fill dirt',1.2],['Sand',1.35]];
+const mats=[['#57 rock',1.4],['River rock',1.35],['Rainbow river rock',1.35],['White marble',1.4],['Salt & pepper',1.4],['Shell',1.1],['Lava rock',0.5],['Mulch',0],['Fill dirt',1.2],['Sand',1.35]];
 let mi=0;
 $('mt').innerHTML=mats.map((m,i)=>`<button type="button" aria-pressed="${!i}">${m[0]}</button>`).join('');
 const mbs=[...$('mt').children];
