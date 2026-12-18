@@ -398,8 +398,8 @@ form.lf .btn{width:100%;margin-top:6px}form.lf .ok{display:none;margin:14px 0 0;
     <div class="rv"><div class="eye">Lawn care · Now booking</div><h2>Get on <span class="hl">the route.</span></h2>
       <ul><li>Mowing on a set schedule</li><li>Edging along walks and driveways</li><li>String trimming around beds and fences</li><li>Blow-off of drives, walks and lanais</li></ul>
       <p class="note">Same crew, set schedule, one flat monthly rate. Sign up and we'll reach out with your price and a start date.</p></div>
-    <form class="lf rv" name="lawn-signup" method="POST" data-netlify="true" netlify-honeypot="bot" id="lf">
-      <input type="hidden" name="form-name" value="lawn-signup"><p hidden><label>Leave blank <input name="bot"></label></p>
+    <form class="lf rv" name="lawn-signup" method="POST" action="https://api.web3forms.com/submit" id="lf">
+      <input type="hidden" name="access_key" value="1b4fb188-9c86-4078-8f2e-618deec410e5"><input type="hidden" name="subject" value="New lawn care signup - Blue Turtle Landworks"><input type="hidden" name="from_name" value="Blue Turtle Landworks website"><input type="hidden" name="form-name" value="lawn-signup"><p hidden><label>Leave blank <input type="checkbox" name="botcheck"></label></p>
       <h3>Lawn care sign-up</h3><p class="sub">Takes 30 seconds. No commitment until you approve your price.</p>
       <span class="lab">Yard size</span>
       <div class="ls"><label><input type="radio" name="yard" value="Small" checked><span>Small</span></label><label><input type="radio" name="yard" value="Medium"><span>Medium</span></label><label><input type="radio" name="yard" value="Large"><span>Large</span></label><label><input type="radio" name="yard" value="Not sure"><span>Not sure</span></label></div>
@@ -474,8 +474,8 @@ form.q .ok{display:none;margin:14px 0 0;font-weight:600;color:#0a6bb0}
   <div class="rv"><div class="eye">Free quote</div><h2>Tell us <span class="hl">about the job.</span></h2>
     <p>Send the basics and you'll get a straight price back fast. Prefer to talk? Call or text, and you'll reach us directly.</p>
     <a class="qbig" href="tel:+19413703998">(941) 370-3998</a></div>
-  <form class="q rv" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot" id="qf">
-    <input type="hidden" name="form-name" value="quote"><p hidden><label>Leave blank <input name="bot"></label></p>
+  <form class="q rv" name="quote" method="POST" action="https://api.web3forms.com/submit" id="qf">
+    <input type="hidden" name="access_key" value="1b4fb188-9c86-4078-8f2e-618deec410e5"><input type="hidden" name="subject" value="New quote request - Blue Turtle Landworks"><input type="hidden" name="from_name" value="Blue Turtle Landworks website"><input type="hidden" name="form-name" value="quote"><p hidden><label>Leave blank <input type="checkbox" name="botcheck"></label></p>
     <span class="lab">What's the job?</span>
     <div class="jb" id="jb"><label><input type="radio" name="job" value="Material delivery" checked><span>Material delivery</span></label><label><input type="radio" name="job" value="Shed / shop pad"><span>Shed / shop pad</span></label><label><input type="radio" name="job" value="Pavers"><span>Pavers</span></label><label><input type="radio" name="job" value="Fire pit"><span>Fire pit</span></label><label><input type="radio" name="job" value="Landscape / hardscape"><span>Landscape / hardscape</span></label><label><input type="radio" name="job" value="Junk removal"><span>Junk removal</span></label><label><input type="radio" name="job" value="Lawn care"><span>Lawn care</span></label><label><input type="radio" name="job" value="Something else"><span>Something else</span></label></div>
     <div class="fr"><input type="text" name="name" id="qn" placeholder="Your name" autocomplete="name" required><input type="tel" name="phone" id="qp" placeholder="Phone number" autocomplete="tel" required></div>
@@ -609,8 +609,8 @@ const fq=[['What areas do you cover?',"We're based in North Port and work across
 $('faqs').innerHTML=fq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
 [['qf','qok',"Got it. We'll get back to you with a price shortly."],['lf','lok',"You're on the list. We'll reach out with your price and start date."]].forEach(([fid,oid,msg])=>$(fid).addEventListener('submit',e=>{e.preventDefault();const f=e.target,ok=$(oid);
- fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
- .then(r=>{if(!r.ok)throw 0;ok.textContent=msg;ok.style.display='block';f.reset()})
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+ .then(r=>r.json()).then(j=>{if(!j.success)throw 0;ok.textContent=msg;ok.style.display='block';f.reset()})
  .catch(()=>{ok.textContent="Couldn't send from here. Call or text (941) 370-3998 and we'll take care of you.";ok.style.display='block'})}));
 $('yr').textContent=new Date().getFullYear();
 
