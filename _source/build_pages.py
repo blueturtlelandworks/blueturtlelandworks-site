@@ -1,3 +1,4 @@
+import re
 
 # ================================================================== v2 PAGES
 NAV = [("materials.html", "Materials"), ("land-clearing.html", "Clearing"), ("pavers.html", "Pavers"),
@@ -161,7 +162,7 @@ def g(s, cap, k="h"):
 
 def chap(num, im, h, p, items, rev=False, cta="Request an estimate", href="contact.html", alt=""):
     li = "".join(f"<li>{i}</li>" for i in items)
-    return f"""<section class="chap{' rv' if rev else ''}"><div class="im"><img class="kb" src="img/{im}.webp" alt="{alt or h}" loading="lazy"></div>
+    return f"""<section class="chap{' rv' if rev else ''}"><div class="im"><img class="kb" src="img/{im}.webp" alt="{alt or re.sub('<[^>]+>','',h).replace('&amp;','and')}" loading="lazy"></div>
 <div class="tx" data-r="{'l' if rev else 'r'}"><span class="num">{num}</span><h2 style="font-size:clamp(30px,3.4vw,58px)">{h}</h2><p class="lede" style="margin-top:24px">{p}</p>{f'<ul>{li}</ul>' if items else ''}
 <div class="cta2" style="margin-top:{'0' if items else '30px'}"><a class="btn" href="{href}">{cta} {ARROW}</a></div></div></section>"""
 
