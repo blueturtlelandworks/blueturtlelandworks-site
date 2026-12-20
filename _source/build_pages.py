@@ -436,7 +436,7 @@ page("work.html", "Our Work | Real Deliveries & Installs | Blue Turtle Landworks
      "Actual Blue Turtle Landworks jobs: material deliveries, driveway drops, stone installs and lawn care across Southwest Florida.", work)
 
 # ------------------------------------------------------------------ COMPANY
-about = hero([("real-site-hero", "Company", "Blue Turtle truck and trailer on a job site")], "The company", "Southwest Florida's <span class='s'>site &amp; stone</span> company.",
+about = hero([("real-site-hero", "Company", "Blue Turtle truck and trailer on a job site")], "The company", "A <span class='s'>site &amp; stone</span> company serving Southwest Florida.",
              "A material delivery, land clearing and hardscape company working from Fort Myers to Bradenton.", full=False)
 about += statement("Who we are", "Blue Turtle Landworks handles _the~hauling,_ coordinates every phase of the job, and puts the owner on the phone from the first call to the final walkthrough. [[real-truck-drop]] _One~company,_ from the first ton to the final paver.")
 about += band("real-night-wide", "Delivery", "Day or <span class='s'>after hours.</span>", "Deliveries scheduled around your project, not the other way around.", cta=False)
