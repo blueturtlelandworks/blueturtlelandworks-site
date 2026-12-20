@@ -419,20 +419,17 @@ work_items = [("vid", "v-slate", "real-slate", "Delivery · Black slate, tarp do
               ("img", "real-57", None, "Delivery · #57 stone", "3/4", "8/13"),
               ("img", "real-ba1", None, "Install · River rock, before and after", "3/4", "1/6"),
               ("img", "real-ba2", None, "Install · River rock, before and after", "4/3", "6/13"),
-              ("img", "in-lighting", None, "Install · Stone bed with lighting", "16/10", "1/8"),
-              ("img", "in-tree", None, "Install · Tree ring and beds", "4/3", "8/13"),
-              ("img", "in-marble", None, "Install · White marble", "4/3", "1/7"),
-              ("img", "in-saltpepper", None, "Install · Granite tree ring", "4/3", "7/13"),
-              ("img", "real-marble", None, "Delivery · White marble", "3/4", "1/5"),
-              ("img", "real-lawn", None, "Lawn care · Commercial mower", "3/4", "5/9"),
-              ("img", "real-fresh-cut", None, "Lawn care · Fresh cut", "3/4", "9/13")]
+              ("img", "in-marble", None, "Install · White marble", "4/3", "1/9"),
+              ("img", "real-marble", None, "Delivery · White marble", "3/4", "9/13"),
+              ("img", "real-lawn", None, "Lawn care · Commercial mower", "4/3", "1/7"),
+              ("img", "real-fresh-cut", None, "Lawn care · Fresh cut", "4/3", "7/13")]
 def wi(kind, src, poster, cap, ratio, col):
     inner = f'<video src="media/{src}.mp4" poster="img/{poster}.webp" muted loop playsinline preload="metadata" data-auto aria-label="{cap}"></video>' if kind == "vid" else f'<img src="img/{src}.webp" alt="{cap}" loading="lazy">'
     return f'<figure class="fig" style="grid-column:{col};aspect-ratio:{ratio}">{inner}<figcaption>{cap}</figcaption></figure>'
 work = hero([("real-night-wide", "Our work", "Blue Turtle truck and trailer at night")], "Our work", "Real jobs. <span class='s'>Real drops.</span>",
             "Every photograph and video on this page is an actual Blue Turtle Landworks job, shot on site.", full=False)
 work += f"""<section><div class="w ed" style="align-items:start;row-gap:clamp(20px,3vw,48px)">{''.join(wi(*x) for x in work_items)}</div></section>"""
-work += close("road-base-rural", "Your project <span class='s'>is next.</span>")
+work += close("real-pile", "Your project <span class='s'>is next.</span>")
 page("work.html", "Our Work | Real Deliveries & Installs | Blue Turtle Landworks",
      "Actual Blue Turtle Landworks jobs: material deliveries, driveway drops, stone installs and lawn care across Southwest Florida.", work)
 
