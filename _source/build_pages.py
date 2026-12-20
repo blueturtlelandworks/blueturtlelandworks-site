@@ -431,7 +431,7 @@ def wi(kind, src, poster, cap, ratio, col):
 work = hero([("real-night-wide", "Our work", "Blue Turtle truck and trailer at night")], "Our work", "Real jobs. <span class='s'>Real drops.</span>",
             "Every photograph and video on this page is an actual Blue Turtle Landworks job, shot on site.", full=False)
 work += f"""<section><div class="w ed" style="align-items:start;row-gap:clamp(20px,3vw,48px)">{''.join(wi(*x) for x in work_items)}</div></section>"""
-work += close("real-pile", "Your project <span class='s'>is next.</span>")
+work += close("road-base-rural", "Your project <span class='s'>is next.</span>")
 page("work.html", "Our Work | Real Deliveries & Installs | Blue Turtle Landworks",
      "Actual Blue Turtle Landworks jobs: material deliveries, driveway drops, stone installs and lawn care across Southwest Florida.", work)
 
