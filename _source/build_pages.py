@@ -411,6 +411,8 @@ work_items = [("vid", "v-slate", "real-slate", "Delivery · Black slate, tarp do
               ("img", "real-night-wide", None, "Delivery · After hours", "21/9", "1/13"),
               ("img", "real-truck-drop", None, "Delivery · #57 stone", "4/3", "1/7"),
               ("img", "real-river-front", None, "Install · River rock", "4/3", "7/13"),
+              ("img", "real-gravel-drive", None, "Install · Gravel driveway, timber edged", "3/4", "1/7"),
+              ("img", "real-entry-stone", None, "Install · Stone along the entry walk", "3/4", "7/13"),
               ("vid", "dump-gravel-double-load", "real-double-poster", "Delivery · Double load", "9/16", "1/5"),
               ("vid", "drive", "real-drive-poster", "Delivery · Gravel driveway", "9/16", "5/9"),
               ("vid", "v-load", "real-load", "Loading at the yard", "9/16", "9/13"),
