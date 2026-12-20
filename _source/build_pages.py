@@ -1,0 +1,462 @@
+
+# ================================================================== v2 PAGES
+NAV = [("materials.html", "Materials"), ("land-clearing.html", "Clearing"), ("pavers.html", "Pavers"),
+       ("driveways.html", "Driveways"), ("hardscapes.html", "Hardscapes"), ("junk-removal.html", "Hauling"), ("work.html", "Our Work")]
+MENU = [("index.html", "Home", "hero-sunrise-sm"), ("materials.html", "Material Delivery", "river-rock-drop-sm"),
+        ("land-clearing.html", "Land Clearing", "skid-spread-sm"), ("pavers.html", "Pavers", "pv-drive"),
+        ("driveways.html", "Driveways", "road-base-rural-sm"), ("hardscapes.html", "Rock Beds &amp; Hardscapes", "marble-modern-sm"),
+        ("junk-removal.html", "Debris Hauling", "debris-trailer-sm"), ("lawn-care.html", "Lawn Care", "real-lawn"),
+        ("work.html", "Our Work", "real-truck-drop"), ("about.html", "Company", "real-night-wide"), ("contact.html", "Request an Estimate", "hero-aerial-sm")]
+SERVICES = ["Material delivery", "Land clearing", "Pavers", "Driveways", "Rock beds &amp; hardscapes", "Debris hauling", "Lawn care", "Something else"]
+
+def footer():
+    areas = "".join(f"<span>{a}</span>" for a in AREAS)
+    return f"""<footer class="ft"><div class="w">
+  <div class="fg">
+    <div><img src="img/mark.png" alt="Blue Turtle Landworks" width="987" height="215" style="height:42px;width:auto;margin-bottom:28px">
+      <p class="mute" style="max-width:26em;font-size:14.5px">Material delivery, land clearing, pavers, driveways and hardscapes for homeowners, builders and commercial properties across Southwest Florida.</p></div>
+    <div><h4>Contact</h4><a class="tel" href="{TELH}" data-track="footer_call">{TEL}</a><a href="{SMS}" data-track="footer_text">Text a photo of the job</a><a href="mailto:{EMAIL}">{EMAIL}</a><span>North Port, Florida</span></div>
+    <div><h4>Services</h4><a href="materials.html">Material Delivery</a><a href="land-clearing.html">Land Clearing &amp; Fill</a><a href="pavers.html">Pavers</a><a href="driveways.html">Driveways</a><a href="hardscapes.html">Rock Beds &amp; Hardscapes</a><a href="junk-removal.html">Debris Hauling</a><a href="lawn-care.html">Lawn Care</a></div>
+    <div><h4>Company</h4><a href="work.html">Our Work</a><a href="about.html">Company</a><a href="services.html">All Services</a><a href="contact.html">Request an Estimate</a><h4 style="margin-top:28px">Service area</h4>{areas}</div>
+  </div>
+  <p class="note"><b>A note on our work.</b> Blue Turtle Landworks performs land clearing and brush mulching; yard leveling and low-spot fill; gravel, crushed concrete, shell and dirt shed pads, with the shed permit handled by the owner or shed company; private dirt, gravel and shell driveways and parking pads within your property lines, including regrading existing driveways; and material hauling and delivery. Work that requires a permit begins once the required permits are in place. House pads, commercial work and new-lot grading are referred to licensed, insured operators in our trusted network.</p>
+  <div class="fb"><span>&copy; <span class="yr">2026</span> Blue Turtle Landworks. North Port, Florida.</span><span>Photography on the Our Work page shows actual Blue Turtle jobs. Other imagery is illustrative.</span></div>
+</div><div class="wm" aria-hidden="true">Blue Turtle</div></footer>
+<nav class="mbar" aria-label="Quick contact"><a href="{TELH}" data-track="mobile_call">Call</a><a href="contact.html">Estimate</a></nav>
+"""
+
+def estimate_form(preset=None):
+    rad = "".join(f'<label><input type="radio" name="service" id="sv{i}" value="{s.replace("&amp;", "&")}"{" checked" if (s == preset or (not preset and not i)) else ""}><b>{s}</b></label>' for i, s in enumerate(SERVICES))
+    opts = "".join(f"<option>{m}</option>" for m in MATOPTS)
+    return f"""<form class="fm est" method="POST" action="https://api.web3forms.com/submit" novalidate>
+  <input type="hidden" name="access_key" value="1b4fb188-9c86-4078-8f2e-618deec410e5"><input type="hidden" name="subject" value="New estimate request - Blue Turtle Landworks"><input type="hidden" name="from_name" value="Blue Turtle Landworks website">
+  <p hidden><label>Leave blank <input type="checkbox" name="botcheck"></label></p>
+  <div class="full" style="margin-bottom:30px"><span class="lab" style="margin-bottom:14px">Service</span><div class="rad">{rad}</div></div>
+  <label><span>Name</span><input id="fn" name="name" autocomplete="name" required></label>
+  <label><span>Phone</span><input id="fp" name="phone" type="tel" autocomplete="tel" required></label>
+  <label><span>Email</span><input id="fe" name="email" type="email" autocomplete="email"></label>
+  <label><span>Property address or ZIP</span><input id="fa" name="address" autocomplete="street-address"></label>
+  <label><span>Material (if any)</span><select id="fm" name="material"><option value="">Select a material</option>{opts}</select></label>
+  <label><span>Estimated quantity or size</span><input id="fq" name="quantity" placeholder="e.g. 20 tons, 12x16 pad, 600 sq ft"></label>
+  <div class="full" style="margin-bottom:30px"><span class="lab" style="margin-bottom:14px">Scope</span><div class="rad"><label><input type="radio" name="scope" id="sc0" value="Delivery only" checked><b>Delivery only</b></label><label><input type="radio" name="scope" id="sc1" value="Delivered and installed"><b>Delivered and installed</b></label><label><input type="radio" name="scope" id="sc2" value="Full project"><b>Full project</b></label></div></div>
+  <label class="full"><span>Project details</span><textarea id="fd" name="details" placeholder="What you're building, site access, timing."></textarea></label>
+  <div class="full cta2" style="align-items:center;gap:22px"><button class="btn f" type="submit"><span class="t">Send request</span> {ARROW}</button><span class="mute" style="font-size:13.5px">Or call or text <a href="{TELH}" data-track="form_call" style="color:#fff">{TEL}</a></span></div>
+  <p class="msg" role="status"></p>
+</form>"""
+
+def form_section(lab, h, p, preset=None, sid="estimate"):
+    return f"""<section class="ln" id="{sid}"><div class="w ed" style="align-items:start">
+  <div style="grid-column:1/5" data-r><span class="lab">{lab}</span><h2 style="font-size:clamp(30px,3.6vw,60px)">{h}</h2><p class="mute" style="margin-top:26px">{p}</p>
+    <a class="d" href="{TELH}" data-track="form_big_call" style="display:block;margin-top:34px;font-size:clamp(26px,2.4vw,40px)">{TEL}</a></div>
+  <div style="grid-column:6/13" data-r="2">{estimate_form(preset)}</div></div></section>"""
+
+def hero(slides, lab, h1, sub, cta=None, full=True):
+    def m(s, a, i):
+        if s.startswith("vid:"):
+            _, v, p = s.split(":"); return f'<video src="media/{v}.mp4" poster="img/{p}.webp" muted loop playsinline preload="metadata" aria-label="{a}"></video>'
+        return f'<img src="img/{s}.webp" alt="{a}"{" fetchpriority=high" if not i else " loading=lazy"}>'
+    sl = "".join(f'<div class="sl{" on" if not i else ""}" data-t="{t}">{m(s, a, i)}</div>' for i, (s, t, a) in enumerate(slides))
+    ix = f'<div class="ix" aria-hidden="true"><b>01</b> / {len(slides):02d}<span class="bar"></span><span class="t"></span></div>' if len(slides) > 1 else ""
+    c = cta or f'<a class="btn f" href="contact.html">Request an estimate {ARROW}</a><a class="btn" href="{TELH}" data-track="hero_call">{TEL}</a>'
+    return f"""<section class="hero{'' if full else ' ph-hero'}" data-slides>{sl}{ix}
+<div class="w"><span class="lab" data-r>{lab}</span><h1 data-r="2">{h1}</h1>
+<div class="sub" data-r="3"><p>{sub}</p><div class="cta">{c}</div></div></div></section>"""
+
+def marquee(words):
+    seq = "".join(f"<span>{w}</span>" for w in words)
+    return f'<div class="mq" aria-hidden="true"><div class="tr">{seq}{seq}</div></div>'
+
+def statement(lab, text, link=None):
+    out = []
+    for tok in text.split(" "):
+        if tok.startswith("[[") and tok.endswith("]]"):
+            out.append(f'<span class="chip"><img src="img/{tok[2:-2]}.webp" alt="" loading="lazy"></span>')
+        elif tok.startswith("_") and tok.endswith("_"):
+            out.append(f'<span class="wd s">{tok[1:-1].replace("~", " ")}</span>')
+        else:
+            out.append(f'<span class="wd">{tok}</span>')
+    l = f'<a class="tl" href="{link[0]}" style="margin-top:50px">{link[1]}</a>' if link else ""
+    return f'<section><div class="w"><span class="lab" data-r>{lab}</span><p class="stm">{" ".join(out)}</p>{l}</div></section>'
+
+def story(chs, lab="The process"):
+    c = "".join(f'<div class="ch{" on" if not i else ""}" data-h="{h}" data-p="{p}"><img src="img/{im}.webp" alt="{alt}" loading="lazy"></div>' for i, (im, n, h, p, alt) in enumerate(chs))
+    nv = "".join(f'<span{" class=on" if not i else ""}>{n}</span>' for i, (_, n, _, _, _) in enumerate(chs))
+    return f"""<section class="story" style="--n:{len(chs)}"><div class="pin">{c}
+<div class="nav" aria-hidden="true">{nv}</div>
+<div class="tx"><span class="lab">{lab}</span><div class="sw"><span class="k">01</span><h2>{chs[0][2]}</h2><p>{chs[0][3]}</p></div></div></div></section>"""
+
+def media(im, alt):
+    if im.startswith("vid:"):
+        _, v, p = im.split(":"); return f'<video src="media/{v}.mp4" poster="img/{p}.webp" muted loop playsinline preload="metadata" data-auto aria-label="{alt}"></video>'
+    return f'<img src="img/{im}.webp" alt="{alt}" loading="lazy">'
+
+def hrun(lab, h, items, link=("services.html", "All services")):
+    p = "".join(f'<a class="pnl" href="{hr}">{media(im, alt)}<span class="n">{i+1:02d}</span><div class="c"><small>{sm}</small><h3>{tt}</h3><p>{d}</p></div></a>' for i, (c, hr, im, sm, tt, d, alt) in enumerate(items))
+    return f'<section class="hs"><div class="pin"><div class="hd2"><div><span class="lab">{lab}</span><h2>{h}</h2></div><a class="tl" href="{link[0]}">{link[1]}</a></div><div class="rail">{p}</div><div class="prog"><i></i></div></div></section>'
+
+STONES = [("in-marble", "st-marble", "White Marble Chips", "Bright, clean and architectural. Reads crisp against stucco and dark borders."),
+          ("in-river", "st-river", "River Rock", "Smooth, rounded stone in warm natural tones. Sheds water and keeps its look for years."),
+          ("in-rainbow", "st-rainbow", "Rainbow River Rock", "Multi-tone pebble with warmth. Softens beds around palms and pool cages."),
+          ("in-saltpepper", "st-saltpepper", "Salt &amp; Pepper Granite", "Speckled black-and-white crushed granite. High contrast and modern."),
+          ("in-57", "st-57", "#57 Stone", "Angular gray stone for paths, drives, drainage and pads."),
+          ("in-shell", "st-shell", "Shell", "Classic Florida white shell for bright paths and side yards."),
+          ("real-slate", "st-slate", "Black Slate", "Dark, flat-chipped slate. Dramatic against white stucco."),
+          ("in-lava", "st-lava", "Lava Rock", "Lightweight volcanic rock in deep red-brown.")]
+def picker(lab="Decorative stone", h="Choose <span class='s'>your stone.</span>", cta=("materials.html#estimate", "Price this stone")):
+    ii = "".join(f'<img class="i" src="img/{a}.webp" alt="{n} installed" loading="lazy">' for a, s, n, d in STONES)
+    cc = "".join(f'<img src="img/{s}.webp" alt="{n} close-up" loading="lazy">' for a, s, n, d in STONES)
+    li = "".join(f'<li><button type="button" data-d="{d}" data-m="{n.replace("&amp;", "&")}" aria-pressed="{str(not i).lower()}"><small>{i+1:02d}</small>{n}</button></li>' for i, (a, s, n, d) in enumerate(STONES))
+    return f"""<section class="pick"><div class="st">{ii}<div class="cl">{cc}</div></div>
+<div class="ls"><span class="lab" data-r>{lab}</span><h2 data-r="2" style="font-size:clamp(32px,3.6vw,62px)">{h}</h2><ol>{li}</ol><p class="ds"></p><div class="bar2"><i></i></div>
+<div class="cta2" style="margin-top:30px"><a class="btn f go2" href="{cta[0]}">{cta[1]} {ARROW}</a><a class="btn" href="hardscapes.html">Rock bed installs</a></div></div></section>"""
+
+def estimate_doc():
+    ph = [("01 Clear", "Brush and overgrowth cleared from the drive and pad footprint, debris hauled off."), ("02 Base", "Road base delivered and placed in lifts, compacted to carry the load."),
+          ("03 Build", "Driveway shaped and compacted to depth. Gravel shed pad framed in timber, leveled and compacted."), ("04 Finish", "#57 top stone spread, edges cleaned up, site left swept.")]
+    rows = [("Materials", "Road base for strength, #57 crushed stone for the finish layer, pressure-treated timber for the pad frame."),
+            ("Quantities", "Tonnage figured from length, width and depth for each area, confirmed before the first load so the number doesn't drift on you."),
+            ("Schedule", "Material delivered on day one. Clearing, base and finish scheduled back to back."),
+            ("Payment", "Cash, cashier's check or Zelle. No personal checks."),
+            ("Site requirements", "Clear access for delivery trucks and equipment. Drive path and pad corners marked."),
+            ("Not included", "Survey, the shed itself, the shed permit (handled by the owner or shed company) and utilities, unless listed on your estimate.")]
+    p = "".join(f"<div><b>{a}</b><span>{c}</span></div>" for a, c in ph)
+    r = "".join(f"<tr><td>{a}</td><td>{c}</td></tr>" for a, c in rows)
+    bd = "border-color:rgba(20,26,33,.14)"
+    items = [("01", "Phased scope", "The job broken into the order it actually happens."), ("02", "Material spec", "What stone or fill, where it goes and why."),
+             ("03", "Quantity logic", "How the tonnage was figured, so it holds up."), ("04", "Terms in writing", "Schedule, payment, site needs and exclusions.")]
+    why = "".join(f'<li style="{bd}{";border-bottom:1px solid rgba(20,26,33,.14)" if k == "04" else ""}"><i>{k}</i><div><b>{t}</b><span style="color:#5c5649">{d}</span></div></li>' for k, t, d in items)
+    return f"""<section class="bone"><div class="w ed" style="align-items:start">
+  <div style="grid-column:1/6" data-r="l"><span class="lab">The estimate</span><h2 style="font-size:clamp(30px,3.6vw,60px)">You'll know exactly <span class="s">what you're buying.</span></h2>
+    <p class="lede" style="margin-top:26px">No one-line "pad, $X" quotes. Every Blue Turtle estimate spells out what gets done, in what order, with what material, on what schedule, and when you pay.</p>
+    <ul class="why" style="margin-top:30px">{why}</ul></div>
+  <div style="grid-column:7/13" data-r="r"><div class="doc">
+    <div class="dh"><img src="img/mark.png" alt="Blue Turtle Landworks"><div>Sample estimate<br>Gravel driveway &amp; shed pad</div></div>
+    <h4>Scope, in sequence</h4><div class="ph2">{p}</div>
+    <h4>Details</h4><table>{r}</table>
+    <p class="ft2">Illustrative example. Every estimate is written for your property and signed before work is scheduled.</p></div></div>
+</div></section>"""
+
+def seq(lab, h, steps):
+    s = "".join(f"<div><b>{i+1:02d}</b><h3>{a}</h3><p>{c}</p></div>" for i, (a, c) in enumerate(steps))
+    return f'<section><div class="w"><div class="sp"><div data-r="l"><span class="lab">{lab}</span><h2>{h}</h2></div></div><div class="seq" data-r>{s}</div></div></section>'
+
+def tiles(items):
+    t = "".join(f'<a class="tile {c}" href="{h}">{media(im, alt)}<span class="go" aria-hidden="true"></span><div class="c"><small>{sm}</small><h3>{tt}</h3><p>{p}</p></div></a>' for c, h, im, sm, tt, p, alt in items)
+    return f'<div class="tiles">{t}</div>'
+
+def band(media, lab, h, p, tag=None, cta=True, video=False, poster=None):
+    m = f'<video src="media/{media}.mp4" poster="img/{poster}.webp" muted loop playsinline preload="metadata" data-auto aria-hidden="true"></video>' if video else f'<img src="img/{media}.webp" alt="" loading="lazy">'
+    tg = f'<span class="tag">{tag}</span>' if tag else ""
+    c = f'<div class="cta2" data-r="3" style="margin-top:34px"><a class="btn f" href="contact.html">Request an estimate {ARROW}</a></div>' if cta else ""
+    return f'<section class="band">{m}{tg}<div class="w"><span class="lab" data-r>{lab}</span><h2 data-r="2" style="max-width:16ch">{h}</h2><p class="lede" data-r="2" style="margin-top:24px">{p}</p>{c}</div></section>'
+
+def gallery(lab, h, items):
+    f = "".join(f'<figure class="{k}">' + (f'<video src="media/{s}.mp4" poster="img/{s2}.webp" muted loop playsinline preload="metadata" data-auto></video>' if k.startswith("v ") or k == "vv" else f'<img src="img/{s}.webp" alt="{c}" loading="lazy">') + f'<figcaption>{c}</figcaption></figure>' for k, s, s2, c in items)
+    return f"""<section style="padding-bottom:clamp(80px,10vw,150px)"><div class="w sp" style="margin-bottom:clamp(36px,4vw,60px)"><div data-r><span class="lab">{lab}</span><h2>{h}</h2></div>
+<div class="hgc" data-r="2"><button class="p" type="button" aria-label="Previous">&larr;</button><button class="n" type="button" aria-label="Next">&rarr;</button></div></div>
+<div class="hg"><div class="tr">{f}</div></div></section>"""
+
+def g(s, cap, k="h"):
+    return (k, s, None, cap)
+
+def chap(num, im, h, p, items, rev=False, cta="Request an estimate", href="contact.html", alt=""):
+    li = "".join(f"<li>{i}</li>" for i in items)
+    return f"""<section class="chap{' rv' if rev else ''}"><div class="im"><img class="kb" src="img/{im}.webp" alt="{alt or h}" loading="lazy"></div>
+<div class="tx" data-r="{'l' if rev else 'r'}"><span class="num">{num}</span><h2 style="font-size:clamp(30px,3.4vw,58px)">{h}</h2><p class="lede" style="margin-top:24px">{p}</p>{f'<ul>{li}</ul>' if items else ''}
+<div class="cta2" style="margin-top:{'0' if items else '30px'}"><a class="btn" href="{href}">{cta} {ARROW}</a></div></div></section>"""
+
+def facts(items):
+    return '<div class="facts" data-r>' + "".join(f"<div><b>{a}</b><small>{b}</small></div>" for a, b in items) + "</div>"
+
+def cities():
+    return f'<section><div class="w"><span class="lab" data-r>Service area</span><div class="cities" data-r="2">{"".join(f"<span>{a}</span>" for a in AREAS)}</div><p class="mute" data-r="3" style="margin-top:40px">Based in North Port. Working the length of Southwest Florida, from Fort Myers to Bradenton.</p></div></section>'
+
+def close(img="hero-sunrise", h="Let's get your project <span class='s'>moving.</span>",
+          p="Tell us what you're building. You'll have a clear estimate before anything is loaded."):
+    return f"""<section class="close"><div class="bg"><img src="img/{img}.webp" alt="" loading="lazy"></div><div class="w">
+<span class="lab" data-r>Start a project</span><h2 data-r="2" style="max-width:13ch;font-size:clamp(38px,6vw,104px)">{h}</h2><p class="lede" data-r="2" style="margin-top:30px">{p}</p>
+<div class="cta2" data-r="3" style="margin-top:40px"><a class="btn f" href="contact.html">Request an estimate {ARROW}</a><a class="btn" href="{SMS}" data-track="close_text">Text a photo</a></div>
+<a class="big" href="{TELH}" data-track="close_big_call" data-r="3">{TEL}</a></div></section>"""
+
+SVC_TILES = [
+    ("t7", "materials.html", "vid:drive:real-drive-poster", "Material delivery", "Stone, fill <span class='s'>&amp;</span> base", "#57, road base, millings, sand, fill and decorative stone, dropped on a tarp exactly where you point.", "Blue Turtle dump trailer dropping gravel on a driveway"),
+    ("t5", "land-clearing.html", "skid-level", "Land clearing &amp; fill", "Clearing <span class='s'>&amp;</span> fill", "Lots cleared, brush mulched and fill dirt delivered by the ton.", "Skid steer leveling fill"),
+    ("t5", "pavers.html", "pv-drive", "Pavers", "Paver <span class='s'>installations</span>", "Driveways, patios, pool decks and walkways, installed and sealed.", "Paver driveway at a luxury home"),
+    ("t7", "driveways.html", "hero-aerial", "Driveways", "Gravel <span class='s'>&amp;</span> paver drives", "From a quarter-mile rural entry to a front drive that finishes the house.", "Aerial view of a new gravel driveway"),
+    ("t4", "hardscapes.html", "marble-modern", "Hardscapes", "Rock beds <span class='s'>&amp;</span> pads", "Stone bed installs, shed pads, fire pits.", "White marble chip beds at a modern home"),
+    ("t4", "junk-removal.html", "debris-trailer", "Debris hauling", "Property <span class='s'>debris</span>", "Yard debris, cleanouts and hauling, gone in a trip.", "Dump trailer loaded with debris"),
+    ("t4", "lawn-care.html", "real-lawn", "Lawn care", "Lawn <span class='s'>care</span>", "Mowing, edging, trimming and blow-off on a set schedule.", "Commercial zero-turn mower on a freshly cut lawn"),
+]
+MQ = ["Land clearing", "<i>&middot;</i>", "Fill dirt", "<i>&middot;</i>", "Material delivery", "<i>&middot;</i>", "Pavers", "<i>&middot;</i>", "Driveways", "<i>&middot;</i>", "Hardscapes", "<i>&middot;</i>", "Hauling", "<i>&middot;</i>"]
+
+# ------------------------------------------------------------------ HOME
+home = hero([("hero-sunrise", "Southwest Florida", "Truck and dump trailer on a country road at sunrise"),
+             ("skid-spread", "Fill dirt", "Track loader spreading fill on a cleared lot"),
+             ("hero-aerial", "Driveways", "Aerial view of a new gravel driveway and building pad"),
+             ("pv-drive", "Pavers", "Paver driveway at a luxury home"),
+             ("vid:v-slate:real-slate", "Material delivery", "Blue Turtle trailer dumping slate on a tarp"),
+             ("land-clearing", "Land clearing", "Forestry mulcher clearing palmetto")],
+            "Blue Turtle Landworks &nbsp;·&nbsp; Southwest Florida", "The material behind every project.<br><span class='s'>Delivered by a name you trust.</span>",
+            "Material delivery, land clearing, pavers and driveways throughout Southwest Florida.",
+            f'<a class="btn f" href="materials.html">Order material {ARROW}</a><a class="btn" href="services.html">Explore our services</a>')
+home += marquee(MQ)
+home += f"""<section id="delivery" style="padding-bottom:clamp(50px,6vw,90px)"><div class="w ed" style="align-items:end"><div style="grid-column:1/8" data-r="l"><span class="lab">Material delivery</span><h2>Stone, fill <span class="s">&amp; base,</span> delivered.</h2></div>
+<div style="grid-column:8/13" data-r="r"><p class="lede">#57, road base, millings, fill dirt, sand, decorative stone and mulch, tarped and dropped exactly where you point. Pick your material, size the order and send it over.</p>
+<div class="cta2" style="margin-top:26px"><a class="btn f" href="materials.html">Order material {ARROW}</a><a class="btn" href="#calculator">Calculator</a></div></div></div></section>"""
+home += band("v-pile", "Actual footage", "Tarp down. <span class='s'>Then the drop.</span>", "Every load lands on a tarp, exactly where you asked for it.", tag="Real job", video=True, poster="real-pile")
+home += picker()
+home += CALC
+home += f"""<section class="band"><img src="img/pv-drive.webp" alt="" loading="lazy"><div class="w"><span class="lab" data-r>Pavers</span><h2 data-r="2" style="max-width:16ch">Laid tight. <span class='s'>Sealed to last.</span></h2>
+<p class="lede" data-r="2" style="margin-top:24px">Paver driveways, patios, pool decks and walkways, installed and sealed over a properly built base.</p>
+<div class="cta2" data-r="3" style="margin-top:34px"><a class="btn f" href="pavers.html">See paver work {ARROW}</a><a class="btn" href="contact.html?service=Pavers">Paver estimate</a></div></div></section>"""
+home += f"<section style='padding:4px 0 0'>{tiles([('t4', 'pavers.html', 'pavers', 'Pavers', 'Pool decks', 'Travertine-tone decks that stay cool underfoot.', 'Sealed paver pool deck'), ('t4', 'pavers.html', 'pv-patio', 'Pavers', 'Patios', 'Outdoor rooms finished to the standard of the house.', 'Paver patio'), ('t4', 'pavers.html', 'pv-walk', 'Pavers', 'Walkways <span class=\'s\'>&amp;</span> borders', 'Entry walks and borders that tie it together.', 'Paver walkway')])}</section>"
+home += statement("The company", "Southwest Florida is built on stone, fill and level ground. [[stone-macro-sm]] We deliver all three, and the crew to put them to work: _lots~cleared,_ _fill~delivered,_ _drives~laid,_ [[pv-drive]] _pavers~set_ and sealed.", ("about.html", "The company"))
+home += story([("land-clearing", "Clear", "Raw land, <span class='s'>opened up.</span>", "Palmetto, brush and overgrowth cleared to the ground so the lot can be surveyed, filled and built.", "Forestry mulcher clearing brush"),
+               ("skid-spread", "Fill", "Fill by the load. <span class='s'>Staged to build.</span>", "Fill delivered by the load and staged for licensed operators, whose tracked machines leave a clean, compacted surface.", "Track loader grading fill"),
+               ("hero-delivery", "Deliver", "Any size <span class='s'>order.</span>", "From a few yards for a front bed to hundreds of tons for a new homesite, tarped and dropped exactly where the crew needs it.", "Truck and trailer backing in with #57 stone"),
+               ("hero-aerial", "Build", "Drives and pads, <span class='s'>dead level.</span>", "Private driveways, parking pads and shed pads shaped, compacted and ready for what goes on top.", "Aerial view of a building pad"),
+               ("pavers", "Finish", "The part <span class='s'>everyone sees.</span>", "Pavers, decorative stone and clean borders that make the property look finished.", "Sealed paver patio")], "From raw land to finished property")
+home += hrun("Services", "What we <span class='s'>build.</span>", SVC_TILES)
+home += gallery("The work", "Pads, drives <span class='s'>&amp; drops.</span>", [g("skid-bucket", "A loader carrying fill across the lot"), g("real-night-v", "After-hours delivery", "v"), g("skid-57", "#57 stone, bucketed to a low spot"), g("stockpiles", "Sourced from local supply yards", "v"), g("commercial-delivery", "Job-site delivery", "v"), g("road-base-rural", "Rural drive"), g("stone-macro", "#57 stone", "s"), g("gravel-drive", "Gravel driveway"), g("shed-pad", "Shed pad", "v"), g("fire-pit", "Fire pit", "v"), g("crimson-stone", "Crimson stone", "v"), g("cleared-lot", "Cleared lot")])
+home += f'<section style="padding-top:0"><div class="w">{facts([("Any size", "A few yards for a front bed to hundreds of tons for a new homesite, priced as one delivery."), ("9", "Cities served across Southwest Florida, from Fort Myers to Bradenton."), ("1 call", "From the first quote to the final drop, you deal with the owner."), ("Same day", "Estimates for most delivery requests sent with a photo.")])}</div></section>'
+home += estimate_doc()
+home += f"""<section class="bone"><div class="w">
+  <div class="sp"><div data-r><span class="lab">Our work</span><h2>Real jobs. <span class="s">Real drops.</span></h2></div>
+    <p data-r="2" style="max-width:28em;margin:0">Shot on site by our team: deliveries, drops and finished installs.</p></div>
+  <div class="ed" style="align-items:stretch">
+    <figure class="fig" style="grid-column:1/8;min-height:460px"><video src="media/v-slate.mp4" poster="img/real-slate.webp" muted loop playsinline preload="metadata" data-auto aria-label="Black slate dumped onto a tarp"></video><figcaption>Delivery &nbsp;·&nbsp; Black slate, tarp down</figcaption></figure>
+    <div style="grid-column:8/13;display:grid;gap:clamp(20px,3vw,48px)">{fig('real-truck-drop', 'Blue Turtle truck and trailer dropping gravel on a tarp', ratio='4/3', cap='Delivery &nbsp;·&nbsp; #57 stone')}{fig('real-river-front', 'Finished river rock installation', ratio='4/3', cap='Install &nbsp;·&nbsp; River rock')}</div>
+    <figure class="fig" style="grid-column:1/13;aspect-ratio:21/9"><img src="img/real-night-wide.webp" alt="Blue Turtle truck and dump trailer lit up at night" loading="lazy"><figcaption>Delivery &nbsp;·&nbsp; After hours</figcaption></figure>
+  </div>
+  <div style="margin-top:60px" data-r><a class="btn" href="work.html">View our work {ARROW}</a></div>
+</div></section>"""
+home += f"""<section><div class="w">
+  <div class="ed" style="margin-bottom:clamp(60px,8vw,120px)"><div style="grid-column:1/10" data-r><span class="lab">Why Blue Turtle</span><h2>The right materials. The right people. <span class="s">The right result.</span></h2></div></div>
+  <div class="pr" data-r>
+    <div><h3>Tarps before stone</h3><p>Every driveway drop lands on a tarp. Your concrete stays clean.</p></div>
+    <div><h3>Quoted before we load</h3><p>You approve the number first. No line items you didn't see coming.</p></div>
+    <div><h3>Sized to the job</h3><p>A few yards or a few hundred tons, delivered on a schedule you can plan around.</p></div>
+    <div><h3>Drop windows you can plan on</h3><p>Builders get a time they can schedule a crew around.</p></div>
+    <div><h3>The owner answers</h3><p>One number, the person responsible for your job.</p></div>
+    <div><h3>Homes to job sites</h3><p>Front-yard rock beds to multi-load building pads.</p></div>
+  </div></div></section>"""
+home += cities() + close()
+page("index.html", "Blue Turtle Landworks | Material Delivery, Land Clearing, Pavers & Driveways, Southwest Florida",
+     "Land clearing, fill dirt, pad material, gravel and paver driveways, pavers, and #57 stone, fill dirt and decorative stone delivery across Southwest Florida. Based in North Port. 941-370-3998.", home)
+
+# ------------------------------------------------------------------ SERVICES
+steps = [("Request", "Call, text a photo or send the estimate form."), ("Estimate", "A clear number before anything is loaded or started."),
+         ("Schedule", "A date and drop window that fit your project."), ("Deliver &amp; build", "Placed where you want it, or built and finished.")]
+services = hero([("hero-aerial", "Services", "Aerial view of a new gravel driveway")], "Services", "Everything from <span class='s'>the ground up.</span>",
+                "Seven disciplines, one company, one phone number.", full=False)
+services += f"<section style='padding:4px 0'>{tiles([(('t6' if i < 2 else c), *rest) for i, (c, *rest) in enumerate(SVC_TILES)])}</section>"
+services += f"""<section class="bone"><div class="w"><div class="sp"><div data-r><span class="lab">How it works</span><h2>Four steps. <span class="s">No guesswork.</span></h2></div></div>
+<div class="facts" style="border-color:rgba(20,26,33,.14)" data-r>{''.join(f'<div style="border-color:rgba(20,26,33,.14)"><span class="lab" style="margin-bottom:16px">Step {i+1}</span><b style="font-size:clamp(26px,2.6vw,44px)">{h}</b><small style="color:#5c5649">{p}</small></div>' for i, (h, p) in enumerate(steps))}</div></div></section>"""
+services += close("hero-aerial")
+page("services.html", "Services | Material Delivery, Land Clearing, Pavers & Driveways | Blue Turtle Landworks",
+     "Material delivery, site work materials, pavers, gravel and paver driveways, rock beds and hardscapes, debris hauling and lawn care across Southwest Florida.", services)
+
+# ------------------------------------------------------------------ MATERIALS
+agg = [("m-57", "#57 Stone", "Driveways, drainage, pads and base"), ("road-base-rural-sm", "Road Base", "Compacts hard for drives and pads"),
+       ("stockpiles-sm", "Millings", "Recycled asphalt for durable drives"), ("m-sand", "Sand", "Fill, leveling and paver base"), ("m-dirt", "Fill Dirt", "Pads, low spots and backfill")]
+lnd = [("st-marble", "White Marble Chips", "Bright, clean and architectural"), ("st-river", "River Rock", "Smooth, natural warm tones"),
+       ("st-rainbow", "Rainbow River Rock", "Mixed multi-tone stone"), ("st-saltpepper", "Salt &amp; Pepper Granite", "Speckled black and white"),
+       ("st-tahitian", "Tahitian Granite", "Pink and gray crushed granite"), ("st-slate", "Black Slate", "Dark, flat-chipped slate"),
+       ("st-lava", "Lava Rock", "Lightweight, deep red-brown"), ("crimson-stone-sm", "Crimson Stone", "Rich red accent stone"),
+       ("st-shell", "Shell", "Classic Florida white"), ("m-mulch", "Mulch", "Several varieties available")]
+mfaq = [("How much material do I need?", "Use the calculator on this page for a planning number, then send it with your request. We confirm the exact quantity with your estimate."),
+        ("Ton or yard?", "Aggregates such as #57 stone, road base, millings, sand and fill dirt are sold by the ton. Decorative stone and mulch are sold by the yard."),
+        ("How big an order can you handle?", "Any size, from a few yards for a single bed to hundreds of tons for a new homesite. Large orders are scheduled around your project and priced as one delivery."),
+        ("Can you spread or install it?", "Yes. Choose delivery only, or delivered and installed, with fabric under stone where it belongs."),
+        ("Where can you drop it?", "Driveway, side yard or beside the work area. On driveways a tarp goes down first."),
+        ("Do you deliver to job sites?", "Yes. Builders, contractors and commercial sites, including repeat deliveries scheduled around the project."),
+        ("What areas do you deliver to?", "Southwest Florida, from Fort Myers to Bradenton, based out of North Port.")]
+mat = hero([("vid:v-slate:real-slate", "Material delivery", "Blue Turtle trailer dumping slate on a tarp"), ("stockpiles", "Sourced locally", "Stockpiles of stone, base, millings and sand"),
+            ("real-night-hero", "Any hour", "Blue Turtle truck and dump trailer lit up at night")], "Material delivery",
+           "Delivered <span class='s'>by the ton.</span>", "Aggregates by the ton, decorative stone and mulch by the yard. Tarped, dropped and placed where you point.", full=False)
+mat += marquee(["#57 Stone", "<i>&middot;</i>", "Road Base", "<i>&middot;</i>", "Millings", "<i>&middot;</i>", "Fill Dirt", "<i>&middot;</i>", "Sand", "<i>&middot;</i>", "White Marble", "<i>&middot;</i>", "River Rock", "<i>&middot;</i>", "Lava Rock", "<i>&middot;</i>", "Mulch", "<i>&middot;</i>"])
+mat += f"""<section id="showroom"><div class="w">
+  <div class="sp"><div data-r><span class="lab">Material showroom</span><h2>Pick your <span class="s">material.</span></h2></div>
+    <div class="tabs" role="tablist" data-r="2"><button role="tab" aria-selected="true" data-g="ton">Aggregates · by the ton</button><button role="tab" aria-selected="false" data-g="yd">Stone &amp; mulch · by the yard</button></div></div>
+  <div class="shw" data-r><ul class="ml" id="mlist"></ul>
+    <div class="stage"><div class="stg" id="stg"></div>
+      <div class="sti"><div><span class="lab" id="sgu" style="margin-bottom:10px"></span><h3 class="d" id="sgn" style="font-size:clamp(26px,2.6vw,44px)"></h3><p class="mute" id="sgd" style="margin:12px 0 0"></p></div>
+      <a class="btn f" id="sgo" href="#estimate">Get this delivered {ARROW}</a></div></div></div>
+</div></section>
+<script>window.BT_MATS={json.dumps([{'g': 'ton', 'i': i, 'n': n, 'd': d} for i, n, d in agg] + [{'g': 'yd', 'i': i, 'n': n, 'd': d} for i, n, d in lnd])};</script>"""
+mat += band("v-slate", "Actual footage", "Tarp down. <span class='s'>Then the stone.</span>", "Black slate dropped on a protected driveway. Every delivery, every time.", tag="Real job", video=True, poster="real-slate")
+mat += f"""<section><div class="w ed" style="align-items:center">
+  <div style="grid-column:1/6" data-r><span class="lab">Ordering</span><h2 style="font-size:clamp(30px,3.6vw,60px)">Text it. <span class="s">We haul it.</span></h2>
+    <div class="pr" style="grid-template-columns:1fr;margin-top:36px">
+      <div><h3>01 &nbsp; Send the details</h3><p>Material, rough quantity and address. A photo of the drop spot helps.</p></div>
+      <div style="padding-left:0;border-left:0"><h3>02 &nbsp; Approve the estimate</h3><p>A clear number before anything is loaded.</p></div>
+      <div style="padding-left:0;border-left:0"><h3>03 &nbsp; Loaded and dropped</h3><p>Loaded at the yard, placed exactly where you asked.</p></div></div>
+    <div class="cta2" style="margin-top:34px"><a class="btn" href="{SMS}" data-track="mat_text">Text a photo</a></div></div>
+  <figure class="fig" style="grid-column:7/13;aspect-ratio:3/4"><video src="media/v-load.mp4" poster="img/real-load.webp" muted loop playsinline preload="metadata" data-auto aria-label="Trailer being loaded at the yard"></video><figcaption>Actual job &nbsp;·&nbsp; Loading at the yard</figcaption></figure>
+</div></section>"""
+mat += chap("For builders", "commercial-delivery", "Job-site delivery, <span class='s'>on schedule.</span>", "Contractors and property managers get repeat drops and windows a crew can plan around, sized to the job, from a single load to a full fill order.", ["Repeat deliveries", "Drop windows", "Multi-load orders", "Base, fill and stone"])
+mat += picker("Installed", "See it <span class='s'>in a bed.</span>", ("#estimate", "Price this stone"))
+mat += CALC
+mat += gallery("Stone &amp; texture", "In the <span class='s'>details.</span>", [g("stone-macro", "#57 stone", "v"), g("marble-yard", "White marble"), g("rainbow-rock", "Rainbow river rock", "v"), g("crimson-stone", "Crimson &amp; lava", "v"), g("mulch-load", "Mulch", "v"), g("stockpiles", "Sourced from local supply yards", "v")])
+mat += form_section("Request a quote", "Tell us <span class='s'>what you need.</span>", "Material, quantity and location are enough to start. A photo of the drop spot helps.", "Material delivery")
+mat += f"""<section class="ln"><div class="w ed" style="align-items:start"><div style="grid-column:1/5" data-r><span class="lab">Questions</span><h2 style="font-size:clamp(30px,3.6vw,60px)">Good <span class="s">to know.</span></h2></div>
+  <div class="fq" style="grid-column:6/13" data-r="2">{faq(mfaq)}</div></div></section>"""
+page("materials.html", "Gravel, #57 Stone, Fill Dirt & Decorative Stone Delivery | North Port & SWFL | Blue Turtle Landworks",
+     "#57 stone, road base, millings, sand, fill dirt, white marble chips, river rock, lava rock and mulch delivered across North Port, Venice and Southwest Florida. Delivery and installation available.", mat, extra_head=faq_schema(mfaq), form=True)
+
+# ------------------------------------------------------------------ LAND CLEARING & FILL
+sfaq = [("What does land clearing include?", "Palmetto, brush and overgrowth cleared from the lot or work area, then mulched in place or loaded and hauled off the property."),
+        ("Do you mulch it or haul it?", "Either. Brush can be mulched in place for a clean, natural finish, or hauled off entirely. We'll recommend what suits the lot."),
+        ("Do you deliver fill dirt?", "Yes. Fill dirt and sand by the ton, from a few yards for low spots to multi-load orders for a new homesite, scheduled around your project."),
+        ("Do you build pads?", "We build gravel, crushed concrete, shell and dirt shed pads, plus private driveways and parking pads within your property lines. House pads, commercial work and new-lot grading are referred to licensed, insured operators in our network, and we supply the fill and stone.")]
+site = hero([("land-clearing", "Land clearing", "Forestry mulcher clearing palmetto and brush"), ("cleared-lot", "Cleared lot", "Freshly cleared Florida lot"), ("skid-spread", "Fill dirt", "Track loader spreading fill on a lot")],
+            "Land clearing &amp; fill", "Raw land, <span class='s'>opened up.</span>", "Land clearing, brush mulching, yard leveling and fill dirt delivery for homesites and acreage across Southwest Florida.", full=False)
+site += statement("Land clearing", "Palmetto, brush and overgrowth, _cleared_ to the ground. Mulched in place or _hauled~off,_ with fill delivered by the ton when the lot needs it.")
+site += seq("How a clearing job runs", "In the order <span class='s'>it happens.</span>", [
+    ("Walk &amp; mark", "We walk the property and mark what's cleared, what stays and where access runs."),
+    ("Clear", "Palmetto, brush and overgrowth taken down to the ground."),
+    ("Mulch or haul", "Debris mulched in place for a natural finish, or loaded and hauled off."),
+    ("Fill", "Fill dirt or sand delivered by the ton where low spots need it."),
+    ("Clean finish", "Site raked out and left clean, ready for the next step.")])
+site += chap("01", "land-clearing", "Land <span class='s'>clearing</span>", "Palmetto, brush and overgrowth cleared so the lot can be surveyed, filled and built, with the debris mulched in place or hauled off.", ["Lot clearing", "Brush mulching", "Overgrowth removal", "Access paths"], href="contact.html?service=Land%20clearing")
+site += chap("02", "cleared-lot", "Brush <span class='s'>mulching</span>", "Brush ground down and spread across the lot as a clean, natural layer that holds the soil and keeps weeds down.", ["Mulched in place", "Natural finish", "Erosion control"], rev=True, href="contact.html?service=Land%20clearing")
+site += band("skid-spread", "Fill dirt", "Fill by the load. <span class='s'>Any size order.</span>", "Fill dirt and sand delivered by the ton, from a few yards to hundreds of tons.", cta=False)
+site += chap("03", "skid-level", "Yard leveling <span class='s'>&amp; fill</span>", "Low spots filled and the yard brought back to level, with fill dirt and sand delivered by the ton for anything from a soft corner to a multi-load order.", ["Yard leveling", "Low-spot fill", "Fill dirt by the ton", "Sand"], href="contact.html?service=Land%20clearing", cta="Request an estimate")
+site += chap("04", "shed-pad", "Driveways <span class='s'>&amp; pads</span>", "Private driveways, parking pads and shed pads, framed, compacted and built on a properly prepped base.", ["Private driveways", "Parking pads", "Shed pads", "Driveway regrading"], rev=True, href="driveways.html", cta="Driveways")
+site += chap("05", "cleanup", "Job-site <span class='s'>cleanup</span>", "Debris and leftover material removed, leaving a clean site for the next phase.", ["Debris removal", "Final cleanup", "Haul-off"], href="junk-removal.html", cta="Debris hauling")
+site += gallery("In the field", "Clearing <span class='s'>&amp; fill.</span>", [g("land-clearing", "Brush and palmetto, coming down"), g("cleared-lot", "A lot, opened up"), g("skid-bucket", "A loader carrying fill across the lot"), g("skid-level", "Fresh fill, worked level"), g("skid-57", "#57 stone, bucketed to a low spot"), g("cleanup", "Cleared and swept")])
+site += form_section("Clearing estimate", "Tell us about <span class='s'>the property.</span>", "Location, rough acreage, what's being cleared and what stays. Photos help.", "Land clearing")
+site += f"""<section class="ln"><div class="w ed" style="align-items:start"><div style="grid-column:1/5" data-r><span class="lab">Questions</span><h2 style="font-size:clamp(30px,3.6vw,60px)">Good <span class="s">to know.</span></h2></div><div class="fq" style="grid-column:6/13" data-r="2">{faq(sfaq)}</div></div></section>"""
+page("land-clearing.html", "Land Clearing, Brush Mulching & Fill Dirt | Southwest Florida | Blue Turtle Landworks",
+     "Land clearing, brush mulching, overgrowth removal and fill dirt delivery for homesites and acreage in North Port, Port Charlotte, Venice and Southwest Florida.", site, extra_head=faq_schema(sfaq), form=True)
+
+# ------------------------------------------------------------------ PAVERS
+pfaq = [("What paver work do you do?", "Paver driveways, patios, pool decks, walkways, borders and paver pads, plus cleaning and sealing."),
+        ("Who will I deal with?", "Blue Turtle. You get one estimate, one schedule and one point of contact for the whole project."),
+        ("Do you seal pavers?", "Yes. Sealing protects color and joints and gives a finished look, on new installs or existing pavers."),
+        ("Is the base included?", "Yes. Excavation, base stone and compaction are part of every paver estimate. It's what keeps a paver surface level for years.")]
+pav = hero([("pv-drive", "Pavers", "Paver driveway at a luxury home"), ("pavers", "Pool decks &amp; patios", "Sealed paver patio behind a pool home"), ("pv-patio2", "Patios", "Gray paver patio")],
+           "Pavers", "Laid tight. <span class='s'>Sealed to last.</span>", "Paver driveways, patios, pool decks and walkways, installed and sealed over a properly built base.", full=False)
+pav += statement("Pavers", "A paver surface lives or dies by what's underneath. Every job starts with a [[m-57]] _compacted~base,_ screeded true, then every paver set tight with a border that _never~drifts._")
+pav += seq("How pavers are built", "What's under <span class='s'>the surface.</span>", [
+    ("Excavate", "Soil and roots removed to the depth the load requires, driveways deeper than patios."),
+    ("Base", "Crushed stone base placed in lifts and compacted. This is the layer that keeps it level for years."),
+    ("Screed", "A bedding layer of sand screeded true to the slope water needs to run."),
+    ("Lay &amp; border", "Pavers set tight in pattern, cuts made clean, soldier-course border locked in."),
+    ("Sand &amp; seal", "Joint sand swept and compacted in, then sealed for color and protection.")])
+pav += chap("01", "pv-drive", "Paver <span class='s'>driveways</span>", "The first thing anyone sees. Laid over a compacted aggregate base and finished with a soldier-course border.", ["New driveways", "Driveway extensions", "Gravel-to-paver upgrades", "Borders and aprons"], href="contact.html?service=Pavers")
+pav += chap("02", "pavers", "Patios <span class='s'>&amp; pool decks</span>", "Outdoor living space that stays cool underfoot and level for years.", ["Patios", "Pool decks", "Lanai extensions", "Seat walls"], rev=True, href="contact.html?service=Pavers")
+pav += band("pv-patio", "Pavers", "Outdoor rooms, <span class='s'>built properly.</span>", "Patios and gathering spaces finished to the standard of the house.", cta=False)
+pav += chap("03", "pv-walk", "Walkways <span class='s'>&amp; borders</span>", "Entry walks, garden paths and borders that tie the property together.", ["Front walks", "Garden paths", "Bed borders"], href="contact.html?service=Pavers")
+pav += chap("04", "pv-patio2", "Cleaning <span class='s'>&amp; sealing</span>", "Restores color, locks the joint sand and protects the surface from Florida sun and rain.", ["New install sealing", "Existing paver restoration", "Joint sand"], rev=True, href="contact.html?service=Pavers")
+pav += gallery("Paver work", "Finished <span class='s'>surfaces.</span>", [g("pv-drive", "Driveway"), g("pavers", "Pool deck"), g("pv-patio", "Patio"), g("pv-walk", "Walkway", "v"), g("pv-red", "Border detail", "v"), g("pv-patio2", "Patio")])
+pav += form_section("Paver estimate", "Plan your <span class='s'>paver project.</span>", "Rough square footage, the area and a photo or two. We'll recommend pavers, base and border.", "Pavers")
+pav += f"""<section class="ln"><div class="w ed" style="align-items:start"><div style="grid-column:1/5" data-r><span class="lab">Questions</span><h2 style="font-size:clamp(30px,3.6vw,60px)">Good <span class="s">to know.</span></h2></div><div class="fq" style="grid-column:6/13" data-r="2">{faq(pfaq)}</div></div></section>"""
+page("pavers.html", "Paver Driveways, Patios & Pool Decks | Paver Sealing | Southwest Florida | Blue Turtle Landworks",
+     "Paver driveways, patios, pool decks and walkways installed and sealed in North Port, Venice, Port Charlotte and across Southwest Florida.", pav, extra_head=faq_schema(pfaq), form=True)
+
+# ------------------------------------------------------------------ DRIVEWAYS
+opts = [("#57 stone", "Clean, crisp and drains fast. The classic Florida gravel drive."), ("Road base", "Compacts nearly as hard as pavement. Built for daily traffic."),
+        ("Millings", "Recycled asphalt that binds and darkens over time. Low dust, low cost."), ("Pavers", "The finished, permanent option that adds value to the home.")]
+drv = hero([("hero-aerial", "Driveways", "Aerial view of a new gravel driveway"), ("road-base-rural", "Rural entries", "New road base driveway through pasture"), ("gravel-drive", "Gravel drives", "Freshly installed gravel driveway")],
+           "Driveways", "The way <span class='s'>in.</span>", "Private dirt, gravel, shell, road base and paver driveways and parking pads, from front drives to long rural entries.", full=False)
+drv += f"""<section><div class="w"><div class="sp"><div data-r><span class="lab">Choose your surface</span><h2>Four ways <span class="s">to build it.</span></h2></div></div>
+{facts([(a, b) for a, b in opts])}</div></section>"""
+drv += chap("01", "gravel-drive", "Gravel <span class='s'>driveways</span>", "Private driveways and parking pads within your property lines. Base prepped, stone spread to depth and compacted, with edges that hold. Existing drives regraded and re-topped.", ["New gravel drives", "Driveway regrading", "Re-topping", "Parking pads"], href="contact.html?service=Driveways")
+drv += chap("02", "road-base-rural", "Rural <span class='s'>entries</span>", "Long drives across acreage, built on road base or millings to handle trucks and trailers.", ["Long entries", "Farm and ranch drives", "Turnarounds", "Equipment access"], rev=True, href="contact.html?service=Driveways")
+drv += band("hero-aerial", "Driveways", "Built for <span class='s'>the trucks.</span>", "Base thickness matched to what will drive on it, from cars to loaded trailers.", cta=False)
+drv += chap("03", "pv-drive", "Paver <span class='s'>driveways</span>", "The permanent upgrade. Laid over a compacted base and sealed.", ["New paver drives", "Gravel-to-paver upgrades", "Sealing"], href="pavers.html", cta="Paver driveways")
+drv += chap("04", "skid-57", "Base <span class='s'>&amp; prep</span>", "Base stone delivered, spread and compacted to depth, so the surface lasts.", ["Clearing", "Base stone", "Compaction"], rev=True, href="contact.html?service=Driveways")
+drv += form_section("Driveway estimate", "Tell us about <span class='s'>the drive.</span>", "Length, width, the surface you want and a photo. We'll quote material, base and install.", "Driveways")
+page("driveways.html", "Gravel, Road Base & Paver Driveways | Southwest Florida | Blue Turtle Landworks",
+     "Gravel, #57 stone, road base, millings and paver driveways built in North Port, Venice, Port Charlotte and across Southwest Florida, from front drives to rural entries.", drv, form=True)
+
+# ------------------------------------------------------------------ HARDSCAPES
+hard = hero([("marble-modern", "Rock beds &amp; hardscapes", "White marble chip beds at a modern home"), ("crimson-stone", "Decorative stone", "Crimson and lava stone bed"), ("fire-pit", "Fire pits", "Stone fire pit at dusk")],
+            "Rock beds &amp; hardscapes", "Stone, set <span class='s'>with intent.</span>", "Rock bed installs, shed pads and fire pits, built on fabric and base with borders that stay crisp.", full=False)
+hard += statement("Hardscapes", "Fabric down. Borders cut clean. Stone spread to an even depth [[marble-yard-sm]] so the bed reads _sharp_ from the street and _stays~that~way._")
+hard += picker("Rock bed installs", "Choose <span class='s'>your stone.</span>", ("contact.html?service=Rock%20beds%20%26%20hardscapes", "Get an install estimate"))
+hard += chap("01", "marble-modern", "Rock bed <span class='s'>installs</span>", "White marble, river rock, rainbow, lava and crimson stone installed over fabric with clean borders.", ["Fabric and edging", "White marble chips", "River and rainbow rock", "Lava and crimson stone"], href="contact.html?service=Rock%20beds%20%26%20hardscapes")
+hard += chap("02", "shed-pad", "Shed <span class='s'>pads</span>", "Framed, compacted and level in gravel, crushed concrete, shell, dirt or pavers, sized to your shed. The shed permit is handled by you or your shed company.", ["Gravel and crushed concrete", "Shell and dirt", "Paver pads", "Timber framing"], rev=True, href="contact.html?service=Rock%20beds%20%26%20hardscapes")
+hard += band("dusk-finish", "Hardscapes", "Finished <span class='s'>at every hour.</span>", "Stone, borders and lighting that make the property look its best at night too.", cta=False)
+hard += chap("03", "fire-pit", "Fire <span class='s'>pits</span>", "Stone fire pits on a clean gravel base, built for evenings outside.", ["Stone fire pits", "Gravel surrounds", "Seating areas"], href="contact.html?service=Rock%20beds%20%26%20hardscapes")
+hard += gallery("Stone work", "Material <span class='s'>&amp; finish.</span>", [g("crimson-stone", "Crimson &amp; lava", "v"), g("rainbow-rock", "Rainbow river rock", "v"), g("marble-yard", "White marble"), g("fabric", "Fabric first"), g("dusk-finish", "Finished bed"), g("shed-pad", "Gravel pad", "v")])
+hard += form_section("Hardscape estimate", "Plan your <span class='s'>hardscape.</span>", "Send photos and rough measurements. We'll recommend stone, base and borders.", "Rock beds &amp; hardscapes")
+page("hardscapes.html", "Rock Bed Installation, Shed Pads & Fire Pits | Southwest Florida | Blue Turtle Landworks",
+     "Decorative rock bed installation, white marble and river rock, gravel and paver shed pads, and fire pits in North Port, Venice and across Southwest Florida.", hard, form=True)
+
+# ------------------------------------------------------------------ DEBRIS HAULING
+junk = hero([("cleanup", "Debris hauling", "Cleaned-up side yard"), ("debris-trailer", "Hauling", "Dump trailer loaded with debris")], "Property debris hauling",
+            "Loaded, hauled <span class='s'>and gone.</span>", "Yard debris, property cleanouts and construction waste, removed in one trip.", full=False)
+junk += chap("01", "debris-trailer", "Yard <span class='s'>&amp; storm debris</span>", "Branches, fronds, brush and storm cleanup loaded and hauled off the property.", ["Branches and fronds", "Brush piles", "Storm cleanup"], href="contact.html?service=Debris%20hauling")
+junk += chap("02", "cleanup", "Property <span class='s'>cleanouts</span>", "Old fencing, sheds, rentals and full properties cleared and swept.", ["Fence and shed removal", "Rental turnovers", "Estate cleanouts"], rev=True, href="contact.html?service=Debris%20hauling")
+junk += chap("03", "cleared-lot", "Construction <span class='s'>waste</span>", "Renovation and job-site debris hauled so the next trade can get to work.", ["Job-site debris", "Renovation waste", "Concrete and block"], href="contact.html?service=Debris%20hauling")
+junk += form_section("Hauling estimate", "Send a photo. <span class='s'>Get a price.</span>", "Tell us what needs to go and where it is.", "Debris hauling")
+page("junk-removal.html", "Property Debris Hauling & Junk Removal | North Port & SWFL | Blue Turtle Landworks",
+     "Yard and storm debris removal, property cleanouts and construction waste hauling in North Port, Port Charlotte, Venice and Southwest Florida.", junk, form=True)
+
+# ------------------------------------------------------------------ LAWN CARE
+lawn = hero([("real-lawn", "Lawn care", "Commercial zero-turn mower on a cut lawn"), ("real-fresh-cut", "Lawn care", "Freshly cut lawn with clean stripes")], "Lawn care",
+            "Cut sharp. <span class='s'>Every visit.</span>", "Mowing, edging, string trimming and blow-off on a set schedule, billed at one flat monthly rate.", full=False)
+lawn += chap("01", "real-lawn", "Commercial <span class='s'>equipment</span>", "A commercial mower and a crew that shows up on the same day every cycle.", ["Mowing", "Edging", "String trimming", "Blow-off"], href="contact.html?service=Lawn%20care")
+lawn += chap("02", "real-fresh-cut", "One flat <span class='s'>monthly rate</span>", "The same price whether the summer needs extra visits or not. No surprise invoices.", ["Set schedule", "Flat monthly billing", "Residential and commercial"], rev=True, href="contact.html?service=Lawn%20care")
+lawn += form_section("Lawn care", "Get on <span class='s'>the route.</span>", "Address and lot size. We'll send your monthly rate and start date.", "Lawn care")
+page("lawn-care.html", "Lawn Care & Mowing | North Port, FL | Blue Turtle Landworks",
+     "Mowing, edging, trimming and blow-off on a set schedule at one flat monthly rate in North Port and nearby Southwest Florida.", lawn, form=True)
+
+# ------------------------------------------------------------------ OUR WORK (actual jobs only)
+work_items = [("vid", "v-slate", "real-slate", "Delivery · Black slate, tarp down", "16/10", "1/9"),
+              ("vid", "dump-dark-rock-tarp", "real-dark-poster", "Delivery · Dark rock", "9/16", "9/13"),
+              ("img", "real-night-wide", None, "Delivery · After hours", "21/9", "1/13"),
+              ("img", "real-truck-drop", None, "Delivery · #57 stone", "4/3", "1/7"),
+              ("img", "real-river-front", None, "Install · River rock", "4/3", "7/13"),
+              ("vid", "dump-gravel-double-load", "real-double-poster", "Delivery · Double load", "9/16", "1/5"),
+              ("vid", "drive", "real-drive-poster", "Delivery · Gravel driveway", "9/16", "5/9"),
+              ("vid", "v-load", "real-load", "Loading at the yard", "9/16", "9/13"),
+              ("vid", "v-pile", "real-pile", "Delivery · Gravel load", "16/9", "1/13"),
+              ("img", "real-site", None, "On site · Truck and trailer", "16/10", "1/8"),
+              ("img", "real-57", None, "Delivery · #57 stone", "3/4", "8/13"),
+              ("img", "real-ba1", None, "Install · River rock, before and after", "3/4", "1/6"),
+              ("img", "real-ba2", None, "Install · River rock, before and after", "4/3", "6/13"),
+              ("img", "in-lighting", None, "Install · Stone bed with lighting", "16/10", "1/8"),
+              ("img", "in-tree", None, "Install · Tree ring and beds", "4/3", "8/13"),
+              ("img", "in-marble", None, "Install · White marble", "4/3", "1/7"),
+              ("img", "in-saltpepper", None, "Install · Granite tree ring", "4/3", "7/13"),
+              ("img", "real-marble", None, "Delivery · White marble", "3/4", "1/5"),
+              ("img", "real-lawn", None, "Lawn care · Commercial mower", "3/4", "5/9"),
+              ("img", "real-fresh-cut", None, "Lawn care · Fresh cut", "3/4", "9/13")]
+def wi(kind, src, poster, cap, ratio, col):
+    inner = f'<video src="media/{src}.mp4" poster="img/{poster}.webp" muted loop playsinline preload="metadata" data-auto aria-label="{cap}"></video>' if kind == "vid" else f'<img src="img/{src}.webp" alt="{cap}" loading="lazy">'
+    return f'<figure class="fig" style="grid-column:{col};aspect-ratio:{ratio}">{inner}<figcaption>{cap}</figcaption></figure>'
+work = hero([("real-night-wide", "Our work", "Blue Turtle truck and trailer at night")], "Our work", "Real jobs. <span class='s'>Real drops.</span>",
+            "Every photograph and video on this page is an actual Blue Turtle Landworks job, shot on site.", full=False)
+work += f"""<section><div class="w ed" style="align-items:start;row-gap:clamp(20px,3vw,48px)">{''.join(wi(*x) for x in work_items)}</div></section>"""
+work += close("road-base-rural", "Your project <span class='s'>is next.</span>")
+page("work.html", "Our Work | Real Deliveries & Installs | Blue Turtle Landworks",
+     "Actual Blue Turtle Landworks jobs: material deliveries, driveway drops, stone installs and lawn care across Southwest Florida.", work)
+
+# ------------------------------------------------------------------ COMPANY
+about = hero([("real-site-hero", "Company", "Blue Turtle truck and trailer on a job site")], "The company", "Southwest Florida's <span class='s'>site &amp; stone</span> company.",
+             "A material delivery, land clearing and hardscape company working from Fort Myers to Bradenton.", full=False)
+about += statement("Who we are", "Blue Turtle Landworks handles _the~hauling,_ coordinates every phase of the job, and puts the owner on the phone from the first call to the final walkthrough. [[real-truck-drop]] _One~company,_ from the first ton to the final paver.")
+about += band("real-night-wide", "Delivery", "Day or <span class='s'>after hours.</span>", "Deliveries scheduled around your project, not the other way around.", cta=False)
+about += f"""<section class="bone"><div class="w"><div class="sp"><div data-r><span class="lab">Standards</span><h2>How we <span class="s">operate.</span></h2></div></div>
+  <div class="pr" data-r>
+    <div><h3>Number first</h3><p>You approve the estimate before material is loaded or work starts.</p></div>
+    <div><h3>Property respected</h3><p>Tarps on driveways, careful placement, a clean site at the end of the day.</p></div>
+    <div><h3>Honest scope</h3><p>We quote what the site needs and tell you when it doesn't need more.</p></div>
+    <div><h3>On the clock</h3><p>We show up when we say, and call if anything moves.</p></div>
+    <div><h3>Written scope</h3><p>Phases, materials, schedule and terms on paper before anything is scheduled.</p></div>
+    <div><h3>Same standard</h3><p>One driveway or a builder's job site, the work is held to the same line.</p></div>
+  </div></div></section>"""
+about += cities() + close()
+page("about.html", "The Company | Blue Turtle Landworks, North Port, Florida",
+     "Blue Turtle Landworks is a material delivery, land clearing and hardscape company based in North Port, serving Southwest Florida from Fort Myers to Bradenton.", about)
+
+# ------------------------------------------------------------------ CONTACT
+contact = hero([("hero-aerial", "Request an estimate", "Aerial view of a gravel driveway and pad")], "Request an estimate", "Let's get <span class='s'>started.</span>",
+               "Tell us about the project. Most delivery requests get a number the same day.", cta=f'<a class="btn f" href="#estimate">Start the form {ARROW}</a><a class="btn" href="{TELH}" data-track="contact_call">{TEL}</a>', full=False)
+contact += form_section("Estimate request", "Tell us <span class='s'>about the job.</span>", "Text a photo to the number below if that's easier. Serving " + ", ".join(AREAS) + ".")
+page("contact.html", "Request an Estimate | Blue Turtle Landworks, Southwest Florida",
+     "Request an estimate for material delivery, land clearing, pavers, driveways, hardscapes, debris hauling or lawn care in Southwest Florida. Call or text 941-370-3998.", contact, form=True)
+print("built v2")
