@@ -83,10 +83,9 @@ def footer():
 <nav class="mbar" aria-label="Quick contact"><a href="{TELH}" data-track="mobile_call">Call</a><a href="contact.html">Estimate</a></nav>
 """
 
-HOT = """<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>"""
 
 def page(path, title, desc, body, extra_head="", form=False):
-    html = head(title, desc, path, extra_head) + header(path) + "<main>" + body + "</main>" + footer() + '<script src="site.js?v=1"></script>' + (HOT if form else "") + "\n</body>\n</html>\n"
+    html = head(title, desc, path, extra_head) + header(path) + "<main>" + body + "</main>" + footer() + '<script src="site.js?v=2"></script>' + "\n</body>\n</html>\n"
     (OUT / path).write_text(html)
 
 def fig(img, alt, cls="", ratio=None, cap=None, px=False, sm=False):
@@ -132,14 +131,14 @@ def estimate_form(title="Request an estimate", intro=True):
   <input type="hidden" name="access_key" value="1b4fb188-9c86-4078-8f2e-618deec410e5"><input type="hidden" name="subject" value="New estimate request - Blue Turtle Landworks"><input type="hidden" name="from_name" value="Blue Turtle Landworks website">
   <p hidden><label>Leave blank <input type="checkbox" name="botcheck"></label></p>
   <div class="full" style="margin-bottom:30px"><span class="lab" style="margin-bottom:14px">Service</span><div class="rad">{rad}</div></div>
-  <label><span>Name</span><input id="fn" name="name" autocomplete="name" required></label>
-  <label><span>Phone</span><input id="fp" name="phone" type="tel" autocomplete="tel" required></label>
-  <label><span>Email</span><input id="fe" name="email" type="email" autocomplete="email"></label>
-  <label><span>Delivery address or ZIP</span><input id="fa" name="address" autocomplete="street-address"></label>
+  <label><span>Name</span><input id="fn" name="name" autocomplete="name" maxlength="100" required></label>
+  <label><span>Phone</span><input id="fp" name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+  <label><span>Email</span><input id="fe" name="email" type="email" autocomplete="email" maxlength="150"></label>
+  <label><span>Delivery address or ZIP</span><input id="fa" name="address" autocomplete="street-address" maxlength="200"></label>
   <label><span>Material</span><select id="fm" name="material"><option value="">Select a material</option>{opts}</select></label>
-  <label><span>Estimated quantity</span><input id="fq" name="quantity" placeholder="e.g. 10 tons, 6 yards"></label>
+  <label><span>Estimated quantity</span><input id="fq" name="quantity" maxlength="120" placeholder="e.g. 10 tons, 6 yards"></label>
   <div class="full" style="margin-bottom:30px"><span class="lab" style="margin-bottom:14px">Delivery or installation</span><div class="rad"><label><input type="radio" name="scope" id="sc0" value="Delivery only" checked><b>Delivery only</b></label><label><input type="radio" name="scope" id="sc1" value="Delivery and installation"><b>Delivery and installation</b></label><label><input type="radio" name="scope" id="sc2" value="Not sure yet"><b>Not sure yet</b></label></div></div>
-  <label class="full"><span>Project details</span><textarea id="fd" name="details" placeholder="Where it goes, timing, site access, anything we should know."></textarea></label>
+  <label class="full"><span>Project details</span><textarea id="fd" name="details" maxlength="3000" placeholder="Where it goes, timing, site access, anything we should know."></textarea></label>
   <div class="full cta2" style="align-items:center;gap:22px"><button class="btn f" type="submit"><span class="t">Send request</span> {ARROW}</button><span class="mute" style="font-size:13.5px">Prefer to talk? Call or text <a href="{TELH}" data-track="form_call" style="color:#fff">{TEL}</a></span></div>
   <p class="msg" role="status"></p>
 </form>"""

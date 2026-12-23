@@ -102,14 +102,25 @@ function prefill(f) {
 $$('form.est').forEach(f => {
   prefill(f);
   const pre = new URLSearchParams(location.search).get('service');
-  if (pre) { const r = $(`[name=service][value="${pre}"]`, f); if (r) r.checked = true; }
+  if (pre) { const r = $$('[name=service]', f).find(x => x.value === pre); if (r) r.checked = true; }
   f.addEventListener('submit', e => {
     e.preventDefault();
     const msg = $('.msg', f), btn = $('button[type=submit]', f);
+    if (btn.disabled) return;
+    const say = t => { msg.textContent = t; msg.style.display = 'block'; };
+    /* clean up and check the entries before anything is sent */
+    $$('input:not([type=hidden]):not([type=radio]):not([type=checkbox]),textarea', f).forEach(i => { i.value = i.value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim(); });
+    const ph = $('[name=phone]', f);
+    ph.setCustomValidity(ph.value && ph.value.replace(/\D/g, '').length < 10 ? 'Please enter a full phone number with area code.' : '');
+    ph.oninput = () => ph.setCustomValidity('');
+    if (!f.reportValidity()) return;
+    /* slow down repeat sends from the same visitor */
+    if (Date.now() - (store.get('bt-sent') || 0) < 30000) { say('Your request was just sent. To add something, please wait a moment or call or text 941-370-3998.'); return; }
     btn.disabled = true; btn.querySelector('.t').textContent = 'Sending';
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) })
       .then(r => r.json()).then(j => {
         if (!j.success) throw 0;
+        store.set('bt-sent', Date.now());
         msg.textContent = 'Thank you. Your request is in, and we will be in touch shortly with your estimate.';
         msg.style.display = 'block'; f.reset(); try { sessionStorage.removeItem('bt-est'); } catch (e) {}
         if (typeof gtag === 'function') gtag('event', 'conversion', { send_to: 'AW-18461010832/xHnrCLXVlqgdEJDX8uJE', event_label: 'estimate_form' });

@@ -33,14 +33,14 @@ def estimate_form(preset=None):
   <input type="hidden" name="access_key" value="1b4fb188-9c86-4078-8f2e-618deec410e5"><input type="hidden" name="subject" value="New estimate request - Blue Turtle Landworks"><input type="hidden" name="from_name" value="Blue Turtle Landworks website">
   <p hidden><label>Leave blank <input type="checkbox" name="botcheck"></label></p>
   <div class="full" style="margin-bottom:30px"><span class="lab" style="margin-bottom:14px">Service</span><div class="rad">{rad}</div></div>
-  <label><span>Name</span><input id="fn" name="name" autocomplete="name" required></label>
-  <label><span>Phone</span><input id="fp" name="phone" type="tel" autocomplete="tel" required></label>
-  <label><span>Email</span><input id="fe" name="email" type="email" autocomplete="email"></label>
-  <label><span>Property address or ZIP</span><input id="fa" name="address" autocomplete="street-address"></label>
+  <label><span>Name</span><input id="fn" name="name" autocomplete="name" maxlength="100" required></label>
+  <label><span>Phone</span><input id="fp" name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+  <label><span>Email</span><input id="fe" name="email" type="email" autocomplete="email" maxlength="150"></label>
+  <label><span>Property address or ZIP</span><input id="fa" name="address" autocomplete="street-address" maxlength="200"></label>
   <label><span>Material (if any)</span><select id="fm" name="material"><option value="">Select a material</option>{opts}</select></label>
-  <label><span>Estimated quantity or size</span><input id="fq" name="quantity" placeholder="e.g. 20 tons, 12x16 pad, 600 sq ft"></label>
+  <label><span>Estimated quantity or size</span><input id="fq" name="quantity" maxlength="120" placeholder="e.g. 20 tons, 12x16 pad, 600 sq ft"></label>
   <div class="full" style="margin-bottom:30px"><span class="lab" style="margin-bottom:14px">Scope</span><div class="rad"><label><input type="radio" name="scope" id="sc0" value="Delivery only" checked><b>Delivery only</b></label><label><input type="radio" name="scope" id="sc1" value="Delivered and installed"><b>Delivered and installed</b></label><label><input type="radio" name="scope" id="sc2" value="Full project"><b>Full project</b></label></div></div>
-  <label class="full"><span>Project details</span><textarea id="fd" name="details" placeholder="What you're building, site access, timing."></textarea></label>
+  <label class="full"><span>Project details</span><textarea id="fd" name="details" maxlength="3000" placeholder="What you're building, site access, timing."></textarea></label>
   <div class="full cta2" style="align-items:center;gap:22px"><button class="btn f" type="submit"><span class="t">Send request</span> {ARROW}</button><span class="mute" style="font-size:13.5px">Or call or text <a href="{TELH}" data-track="form_call" style="color:#fff">{TEL}</a></span></div>
   <p class="msg" role="status"></p>
 </form>"""
