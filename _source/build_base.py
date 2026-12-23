@@ -28,6 +28,8 @@ def head(title, desc, path, extra=""):
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="claude:search" content="{desc} Part of the Blue Turtle Landworks website: a dark, editorial, architecture-studio style site for a Southwest Florida material delivery, site preparation and hardscape company, with slow cinematic photography and estimate request forms.">
