@@ -377,6 +377,9 @@ pav += chap("04", "pv-patio2", "Cleaning <span class='s'>&amp; sealing</span>", 
 pav += gallery("Paver work", "Finished <span class='s'>surfaces.</span>", [g("pv-drive", "Driveway"), g("pavers", "Pool deck"), g("pv-patio", "Patio"), g("pv-walk", "Walkway", "v"), g("pv-red", "Border detail", "v"), g("pv-patio2", "Patio")])
 pav += form_section("Paver estimate", "Plan your <span class='s'>paver project.</span>", "Rough square footage, the area and a photo or two. We'll recommend pavers, base and border.", "Pavers")
 pav += f"""<section class="ln"><div class="w ed" style="align-items:start"><div style="grid-column:1/5" data-r><span class="lab">Questions</span><h2 style="font-size:clamp(30px,3.6vw,60px)">Good <span class="s">to know.</span></h2></div><div class="fq" style="grid-column:6/13" data-r="2">{faq(pfaq)}</div></div></section>"""
+# every photo on this page fills the screen, words on top
+pav = pav.replace('class="chap', 'class="chap fu').replace('class="band"', 'class="band fu"').replace('hero ph-hero"', 'hero ph-hero fu"')
+pav = pav.replace('<section style="padding-bottom:clamp(80px,10vw,150px)">', '<section class="hgfu">')
 page("pavers.html", "Paver Driveways, Patios & Pool Decks | Paver Sealing | Southwest Florida | Blue Turtle Landworks",
      "Paver driveways, patios, pool decks and walkways installed and sealed in North Port, Venice, Port Charlotte and across Southwest Florida.", pav, extra_head=faq_schema(pfaq), form=True)
 

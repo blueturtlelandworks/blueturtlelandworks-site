@@ -207,8 +207,9 @@ $$('.hg').forEach(g => {
   g.addEventListener('pointermove', e => { if (down) { g.scrollLeft = sl - (e.clientX - sx); hold = performance.now(); } });
   g.addEventListener('wheel', () => hold = performance.now(), { passive: true });
   g.addEventListener('touchstart', () => hold = performance.now(), { passive: true });
-  const box = g.closest('section'); const step = d => { hold = performance.now(); g.scrollBy({ left: d * g.clientWidth * .6, behavior: 'smooth' }); };
+  const box = g.closest('section'); const step = d => { hold = performance.now(); g.scrollBy({ left: g.closest('.hgfu') ? (Math.round(g.scrollLeft / g.clientWidth) + d) * g.clientWidth - g.scrollLeft : d * g.clientWidth * .6, behavior: 'smooth' }); };
   $('.hgc .p', box)?.addEventListener('click', () => step(-1)); $('.hgc .n', box)?.addEventListener('click', () => step(1));
+  if (g.closest('.hgfu')) { if (!RM) setInterval(() => { const r = g.getBoundingClientRect(); if (down || document.hidden || r.bottom < 0 || r.top > innerHeight || performance.now() - hold < 4500) return; g.scrollLeft + g.clientWidth >= g.scrollWidth - 4 ? g.scrollTo({ left: 0, behavior: 'smooth' }) : g.scrollTo({ left: (Math.round(g.scrollLeft / g.clientWidth) + 1) * g.clientWidth, behavior: 'smooth' }); }, 5000); return; }
   if (!RM) { let x = 0; const drift = t => { if (performance.now() - hold > 2500 && !down) { x += .35; if (x >= 1) { g.scrollLeft += 1; x = 0; } if (g.scrollLeft + g.clientWidth >= g.scrollWidth - 2) g.scrollLeft = 0; } requestAnimationFrame(drift); }; requestAnimationFrame(drift); }
 });
 

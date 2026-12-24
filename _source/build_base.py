@@ -42,7 +42,7 @@ def head(title, desc, path, extra=""):
 <meta property="og:url" content="{SITE}/{'' if path == 'index.html' else path}">
 <meta property="og:image" content="{SITE}/img/blue-turtle-share.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="site.css?v=5">
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18461010832"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','AW-18461010832');</script>
 <script type="application/ld+json">{json.dumps(schema)}</script>
@@ -87,7 +87,7 @@ def footer():
 
 
 def page(path, title, desc, body, extra_head="", form=False):
-    html = head(title, desc, path, extra_head) + header(path) + "<main>" + body + "</main>" + footer() + '<script src="site.js?v=4"></script>' + "\n</body>\n</html>\n"
+    html = head(title, desc, path, extra_head) + header(path) + "<main>" + body + "</main>" + footer() + '<script src="site.js?v=5"></script>' + "\n</body>\n</html>\n"
     (OUT / path).write_text(html)
 
 def fig(img, alt, cls="", ratio=None, cap=None, px=False, sm=False):

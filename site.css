@@ -497,3 +497,29 @@ html{overflow-x:clip}
 @media (max-width:767px){.cine figcaption{bottom:128px}.cine .pg{bottom:92px}.cine .stage>.lab{top:92px}.cine .by{left:var(--pad);right:auto;top:118px}}
 @media (prefers-reduced-motion:reduce){.cine .cs,.cine figcaption{transition:none}}
 .cine h1.lab{font-family:"Archivo",system-ui,sans-serif;font-stretch:100%;font-size:12px;font-weight:500;letter-spacing:.2em;line-height:1.6;z-index:3}
+/* ===== full-screen photo chapters (Pavers page): photo fills the screen, words sit on it ===== */
+.ph-hero.fu{height:100svh}
+.band.fu{height:100svh}
+.chap.fu,.chap.fu.rv{display:flex;align-items:flex-end;position:relative;height:100svh;min-height:600px;padding:0;border:0;overflow:hidden;background:#07090c}
+.chap.fu .im{position:absolute;inset:0;min-height:0}
+.chap.fu .im:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,8,11,.92) 0%,rgba(5,8,11,.6) 34%,rgba(5,8,11,.05) 68%,rgba(5,8,11,.38) 100%)}
+.chap.fu .tx{position:relative;z-index:2;width:100%;padding:0 var(--pad) clamp(56px,9vh,104px);display:block}
+.chap.fu .tx h2{font-size:clamp(38px,6vw,104px)!important;text-shadow:0 2px 40px rgba(0,0,0,.45)}
+.chap.fu .tx .num{font-size:12px;line-height:1.6;font-weight:500;font-stretch:100%;letter-spacing:.2em;color:rgba(255,255,255,.75);-webkit-text-stroke:0;margin-bottom:16px;display:block}
+.chap.fu .tx .num:empty{display:none}
+.chap.fu .tx .lede{max-width:46ch;margin-top:18px!important;color:rgba(255,255,255,.88);text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.chap.fu ul{display:flex;flex-wrap:wrap;gap:8px 28px;margin:20px 0 0}
+.chap.fu li{padding:0;border:0;font-size:14px;color:#fff;gap:10px;justify-content:flex-start;align-items:center;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.chap.fu li:after{order:-1}
+.chap.fu .cta2{margin-top:30px!important}
+.chap.fu.rv .tx{text-align:left}
+section.hgfu{padding:0!important;position:relative;overflow:hidden}
+.hgfu>.sp{position:absolute;z-index:3;left:0;right:0;top:clamp(96px,13vh,130px);margin:0!important;pointer-events:none}
+.hgfu>.sp h2{text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.hgfu .hgc{pointer-events:auto}.hgfu .hgc button{background:rgba(5,8,11,.45);border-color:rgba(255,255,255,.5);color:#fff}
+.hgfu .hg .tr{gap:0;padding:0}
+.hgfu .hg figure,.hgfu .hg figure.v,.hgfu .hg figure.h{width:100vw;height:100svh;min-height:600px;aspect-ratio:auto}
+.hgfu .hg figure:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,11,.7),transparent 42%,transparent 70%,rgba(5,8,11,.6));pointer-events:none}
+.hgfu .hg figcaption{left:var(--pad);bottom:clamp(76px,9vh,104px);z-index:2;font-size:13px}
+.hgfu .hg{scroll-snap-type:x mandatory}.hgfu .hg figure{scroll-snap-align:start;scroll-snap-stop:always}
+@media(max-width:767px){.ph-hero.fu>.w{padding-bottom:86px}.chap.fu .tx{padding-bottom:88px}.band.fu .w{padding-bottom:96px}}
