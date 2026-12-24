@@ -190,7 +190,7 @@ $$('.hg').forEach(g => {
 
 /* full-bleed bands drift with scroll */
 const bands = $$('.band>img,.band>video');
-if (bands.length && !RM) { const run = () => bands.forEach(el => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; el.style.transform = `translate3d(0,${(r.top / innerHeight * -6).toFixed(2)}%,0)`; }); addEventListener('scroll', () => requestAnimationFrame(run), { passive: true }); run(); }
+if (bands.length && !RM) { const run = () => bands.forEach(el => { if (!el.parentElement) return; const r = el.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; el.style.transform = `translate3d(0,${(r.top / innerHeight * -6).toFixed(2)}%,0)`; }); addEventListener('scroll', () => requestAnimationFrame(run), { passive: true }); run(); }
 
 
 /* horizontal run: vertical scroll drives the rail sideways */
@@ -228,7 +228,7 @@ $$('.mq .tr').forEach(tr => {
 const pxs = $$('.fig img,.fig video,.chap .im img,.tile img,.tile video,.hg img,.hg video,.pick .st img.i,.close .bg img,.stg img,.ml img').filter(el => !el.closest('.hero'));
 pxs.forEach(el => el.classList.add('pxl'));
 if (!RM) {
-  const runP = () => { const vh = innerHeight; pxs.forEach(el => { const box = el.parentElement.getBoundingClientRect(); if (box.bottom < -50 || box.top > vh + 50) return; const k = (box.top + box.height / 2 - vh / 2) / vh; el.style.translate = `0 ${(k * -16).toFixed(2)}%`; }); };
+  const runP = () => { const vh = innerHeight; pxs.forEach(el => { if (!el.parentElement) return; const box = el.parentElement.getBoundingClientRect(); if (box.bottom < -50 || box.top > vh + 50) return; const k = (box.top + box.height / 2 - vh / 2) / vh; el.style.translate = `0 ${(k * -16).toFixed(2)}%`; }); };
   addEventListener('scroll', () => requestAnimationFrame(runP), { passive: true }); addEventListener('resize', runP); runP();
 }
 
