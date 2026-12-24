@@ -22,7 +22,7 @@ def footer():
     <div><h4>Company</h4><a href="work.html">Our Work</a><a href="about.html">Company</a><a href="services.html">All Services</a><a href="contact.html">Request an Estimate</a><h4 style="margin-top:28px">Service area</h4>{areas}</div>
   </div>
   <p class="note"><b>A note on our work.</b> Blue Turtle Landworks performs land clearing and brush mulching; yard leveling and low-spot fill; gravel, crushed concrete, shell and dirt shed pads, with the shed permit handled by the owner or shed company; private dirt, gravel and shell driveways and parking pads within your property lines, including regrading existing driveways; and material hauling and delivery. Work that requires a permit begins once the required permits are in place. House pads, commercial work and new-lot grading are referred to licensed, insured operators in our trusted network.</p>
-  <div class="fb"><span>&copy; <span class="yr">2026</span> Blue Turtle Landworks. North Port, Florida.</span><span>Photography on the Our Work page shows actual Blue Turtle jobs. Other imagery is illustrative.</span></div>
+  <div class="fb"><span>&copy; <span class="yr">2026</span> Blue Turtle Landworks. North Port, Florida.</span><span>Photography on the Our Work page shows actual jobs by Blue Turtle and our paver installer. Other imagery is illustrative.</span></div>
 </div><div class="wm" aria-hidden="true">Blue Turtle</div></footer>
 <nav class="mbar" aria-label="Quick contact"><a href="{TELH}" data-track="mobile_call">Call</a><a href="contact.html">Estimate</a></nav>
 """
@@ -169,6 +169,11 @@ def chap(num, im, h, p, items, rev=False, cta="Request an estimate", href="conta
 
 def fsv(v, alt):
     return f'<section class="fsv" aria-label="{alt}"><video src="media/{v}.mp4" poster="img/{v}.webp" muted loop playsinline preload="metadata" data-auto aria-label="{alt}"></video><span class="tag3">Process shown in 3D</span></section>'
+
+def cine(scenes, lab, note):
+    """Full-screen, scroll-driven showcase: one pinned stage, the camera tilts and pushes through each photo."""
+    sc = "".join(f'<figure class="cs{" on" if not i else ""}" data-pos="{pos.split()[0]}" data-to="{pos.split()[1]}"><img src="img/{im}.webp" srcset="img/{im}-sm.webp 1125w, img/{im}.webp 1932w" sizes="(max-width:767px) 130vh, 100vw" alt="{alt}" loading="{"eager" if not i else "lazy"}"><figcaption><span class="no">{i+1:02d} / {len(scenes):02d}</span><h2>{h}</h2><p>{p}</p></figcaption></figure>' for i, (im, pos, h, p, alt) in enumerate(scenes))
+    return f'<section class="cine" style="--n:{len(scenes)}" aria-label="{lab}"><div class="stage">{sc}<span class="lab">{lab}</span><span class="by">{note}</span><i class="pg" aria-hidden="true"></i></div></section>'
 
 def faq_block(items):
     return f"""<section class="ln"><div class="w ed" style="align-items:start"><div style="grid-column:1/5" data-r><span class="lab">Questions</span><h2 style="font-size:clamp(30px,3.6vw,60px)">Good <span class="s">to know.</span></h2></div><div class="fq" style="grid-column:6/13" data-r="2">{faq(items)}</div></div></section>"""
@@ -594,6 +599,12 @@ def wi(kind, src, poster, cap, ratio, col):
     return f'<figure class="fig" style="grid-column:{col};aspect-ratio:{ratio}">{inner}<figcaption>{cap}</figcaption></figure>'
 work = hero([("real-night-wide", "Our work", "Blue Turtle truck and trailer at night")], "Our work", "Real jobs. <span class='s'>Real drops.</span>",
             "Every photograph and video on this page is an actual Blue Turtle Landworks job, shot on site.", full=False)
+work += cine([
+    ("pg-walk", "42% .34", "The front <span class='s'>walk</span>", "Warm, mixed-tone pavers set on the diagonal, held by a matching border.", "Paver walkway leading to the front door of a Florida home"),
+    ("pg-lanai", "78% .12", "The covered <span class='s'>lanai</span>", "Tumbled pavers in slate and rust, run wall to wall.", "Tumbled paver floor under a covered lanai"),
+    ("pg-firepit", "50% .05", "The fire <span class='s'>pit</span>", "A herringbone path that opens into a full circle.", "Herringbone paver path leading to a round fire pit"),
+    ("pg-pad", "50% .38", "The <span class='s'>terrace</span>", "Soft gray field. Charcoal edge.", "Gray paver terrace and path with a charcoal border")],
+    "Pavers", "Laid by our lead paver installer")
 work += f"""<section><div class="w ed" style="align-items:start;row-gap:clamp(20px,3vw,48px)">{''.join(wi(*x) for x in work_items)}</div></section>"""
 work += close("road-base-rural", "Your project <span class='s'>is next.</span>")
 page("work.html", "Our Work | Real Deliveries & Installs | Blue Turtle Landworks",

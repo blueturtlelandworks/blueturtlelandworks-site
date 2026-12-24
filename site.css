@@ -477,3 +477,22 @@ html{overflow-x:clip}
 .svl a:hover{background:var(--bg3)}
 .svl b{display:block;font-weight:400;font-size:20px;margin-bottom:8px}
 .svl span{color:var(--mute);font-size:14.5px}
+
+/* full-screen paver showcase */
+.cine{position:relative;padding:0;height:calc(var(--n)*130vh);height:calc(var(--n)*130svh);background:#07090c}
+.cine .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#07090c}
+.cine .cs{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.1s ease;overflow:hidden}
+.cine .cs.on{opacity:1}
+.cine .cs img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;will-change:transform;transform-origin:50% 50%}
+.cine .cs:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,12,.62),transparent 26%,transparent 48%,rgba(7,9,12,.88)),radial-gradient(120% 90% at 60% 45%,transparent 45%,rgba(7,9,12,.5))}
+.cine figcaption{position:absolute;z-index:2;left:var(--pad);bottom:clamp(76px,11vh,120px);max-width:min(620px,calc(100% - var(--pad)*2));opacity:0;transform:translateY(26px);transition:opacity 1s .35s,transform 1.4s .35s var(--ease)}
+.cine .cs.on figcaption{opacity:1;transform:none}
+.cine .no{display:block;font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.72);margin-bottom:18px}
+.cine h2{font-size:clamp(38px,6vw,104px);text-shadow:0 2px 40px rgba(0,0,0,.45)}
+.cine figcaption p{margin:18px 0 0;max-width:38ch;color:rgba(255,255,255,.84);text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.cine .stage>.lab{position:absolute;z-index:3;left:var(--pad);top:clamp(96px,13vh,130px);margin:0;color:rgba(255,255,255,.8)}
+.cine .by{position:absolute;z-index:3;right:var(--pad);top:clamp(96px,13vh,130px);font-size:13px;color:rgba(255,255,255,.72)}
+.cine .pg{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:44px;height:1px;background:rgba(255,255,255,.2)}
+.cine .pg:after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--p,0));transform-origin:0 50%}
+@media (max-width:767px){.cine figcaption{bottom:128px}.cine .pg{bottom:92px}.cine .stage>.lab{display:none}.cine .by{left:var(--pad);right:auto;top:92px}}
+@media (prefers-reduced-motion:reduce){.cine .cs,.cine figcaption{transition:none}}

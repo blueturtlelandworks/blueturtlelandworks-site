@@ -42,7 +42,7 @@ def head(title, desc, path, extra=""):
 <meta property="og:url" content="{SITE}/{'' if path == 'index.html' else path}">
 <meta property="og:image" content="{SITE}/img/blue-turtle-share.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18461010832"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','AW-18461010832');</script>
 <script type="application/ld+json">{json.dumps(schema)}</script>
@@ -80,14 +80,14 @@ def footer():
     <div><h4>Services</h4><a href="materials.html">Material Delivery</a><a href="site-preparation.html">Site Preparation</a><a href="hardscapes.html">Hardscapes</a><a href="junk-removal.html">Junk Removal</a><a href="work.html">Our Work</a><a href="about.html">About</a><a href="contact.html">Request an Estimate</a></div>
     <div><h4>Service area</h4>{areas}</div>
   </div>
-  <div class="fb"><span>&copy; <span class="yr">2026</span> Blue Turtle Landworks. Southwest Florida.</span><span>Photography on the Our Work page shows actual Blue Turtle jobs. Other imagery is illustrative.</span></div>
+  <div class="fb"><span>&copy; <span class="yr">2026</span> Blue Turtle Landworks. Southwest Florida.</span><span>Photography on the Our Work page shows actual jobs by Blue Turtle and our paver installer. Other imagery is illustrative.</span></div>
 </div><div class="wm" aria-hidden="true">Blue Turtle</div></footer>
 <nav class="mbar" aria-label="Quick contact"><a href="{TELH}" data-track="mobile_call">Call</a><a href="contact.html">Estimate</a></nav>
 """
 
 
 def page(path, title, desc, body, extra_head="", form=False):
-    html = head(title, desc, path, extra_head) + header(path) + "<main>" + body + "</main>" + footer() + '<script src="site.js?v=3"></script>' + "\n</body>\n</html>\n"
+    html = head(title, desc, path, extra_head) + header(path) + "<main>" + body + "</main>" + footer() + '<script src="site.js?v=4"></script>' + "\n</body>\n</html>\n"
     (OUT / path).write_text(html)
 
 def fig(img, alt, cls="", ratio=None, cap=None, px=False, sm=False):

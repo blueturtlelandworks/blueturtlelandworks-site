@@ -49,6 +49,30 @@ if (px.length && !RM) {
   addEventListener('scroll', () => requestAnimationFrame(run), { passive: true }); run();
 }
 
+/* full-screen showcase: scroll moves the camera, and it keeps drifting on its own */
+$$('.cine').forEach(sec => {
+  const cs = $$('.cs', sec), ims = cs.map(c => $('img', c)), n = cs.length; let live = false, raf = 0;
+  const cl = v => Math.max(0, Math.min(1, v));
+  const draw = t => {
+    const vw = sec.clientWidth, vh = $('.stage', sec).clientHeight, r = sec.getBoundingClientRect();
+    const p = cl(-r.top / Math.max(1, r.height - vh)), at = Math.min(n - 1, Math.floor(p * n));
+    sec.style.setProperty('--p', p.toFixed(4));
+    ims.forEach((im, i) => {
+      cs[i].classList.toggle('on', i === at);
+      if (Math.abs(i - at) > 1 || !im.naturalWidth) { if (Math.abs(i - at) < 2) im.loading = 'eager'; return; }
+      const q = cl(p * n - i), s = Math.max(vw / im.naturalWidth, vh / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+      const d = RM ? 0 : (Math.sin(t / 5200 + i) + 1) / 2, z = 1.05 + (RM ? 0 : q * .09 + d * .035);
+      const ox = (w * z - vw) * parseFloat(cs[i].dataset.pos) / 100, oy = (h * z - vh) * (RM ? .5 : .92 - Math.min(1, q * 1.3) * (.92 - (+cs[i].dataset.to || .06)) - d * .03);
+      im.style.width = w + 'px'; im.style.transformOrigin = '0 0';
+      im.style.transform = `translate3d(${-ox.toFixed(2)}px,${-oy.toFixed(2)}px,0) scale(${z.toFixed(4)})`;
+    });
+    if (live && !RM) raf = requestAnimationFrame(draw);
+  };
+  new IntersectionObserver(e => { live = e[0].isIntersecting; cancelAnimationFrame(raf); if (live) raf = requestAnimationFrame(draw); }).observe(sec);
+  if (RM) addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
+  addEventListener('resize', () => requestAnimationFrame(draw)); requestAnimationFrame(draw);
+});
+
 /* videos: play only while on screen */
 const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.muted = true; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 });
 $$('video[data-auto]').forEach(v => { v.muted = true; vio.observe(v); });
