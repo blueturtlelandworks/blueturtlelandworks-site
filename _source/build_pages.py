@@ -11,7 +11,8 @@ MENU = [("index.html", "Home", "hero-sunrise-sm"), ("materials.html", "Material 
 SERVICES = ["Material delivery", "Land clearing", "Pavers", "Driveways", "Rock beds &amp; hardscapes", "Skid steer work", "Boulders &amp; riprap", "Debris hauling", "Lawn care", "Something else"]
 
 def footer():
-    areas = "".join(f"<span>{a}</span>" for a in AREAS)
+    towns = {"Venice", "Port Charlotte", "Punta Gorda", "Englewood", "Sarasota"}
+    areas = "".join(f'<a href="{a.lower().replace(" ", "-")}-fl.html">{a}</a>' if a in towns else f"<span>{a}</span>" for a in AREAS)
     return f"""<footer class="ft"><div class="w">
   <div class="fg">
     <div><img src="img/mark.png" alt="Blue Turtle Landworks" width="987" height="215" style="height:42px;width:auto;margin-bottom:28px">
@@ -453,6 +454,87 @@ landing("boulders-riprap.html", "Boulders & Riprap Delivery and Placement | Nort
         hero([("in-tree", "Boulders &amp; riprap", "Rock bed with palms at a Florida home"), ("stone-macro", "Broken stone", "Close-up of heavy angular stone")], "Boulders &amp; riprap", "Boulders &amp; riprap <span class='s'>delivered and set in Southwest Florida.</span>", "Accent boulders for the front of the house. Heavy rock for the bank that keeps washing out.", full=False),
         bb, bq, "Rock estimate", "Tell us <span class='s'>where it's going.</span>", "A photo, the rough length and the sizes you like. We'll price delivery, or delivery and placement.", "Boulders &amp; riprap")
 
+# ------------------------------------------------------------------ TOWN PAGES (linked from the footer only)
+def town(name, title, desc, slides, h1, sub, body, qs, h, p, preset=""):
+    path = name.lower().replace(" ", "-") + "-fl.html"
+    schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Service", "name": f"Material delivery, driveways and hardscapes in {name}, FL", "description": desc, "url": f"{SITE}/{path}", "provider": {"@type": "HomeAndConstructionBusiness", "name": "Blue Turtle Landworks", "telephone": "+1-941-370-3998", "url": SITE + "/"}, "areaServed": {"@type": "City", "name": f"{name}, FL"}}) + "</script>"
+    b = hero(slides, f"{name}, Florida", h1, sub, full=False) + body + faq_block(qs) + related("", f"What we do in {name}") + form_section(f"{name} estimate", h, p, preset)
+    page(path, title, desc, b, extra_head=schema + faq_schema(qs), form=True)
+
+t = statement("Venice, Florida", "Rock beds that hold their shape, driveways that drain, and stone [[in-river]] dropped where you want it. From the island to the neighborhoods east of the interstate.")
+t += fsv("v3d-rock", "How a rock bed is installed: bed carved, fabric laid, rock and boulders set")
+t += chap("01", "real-river-front", "River rock, <span class='s'>installed</span>", "We recently put in tan river rock around the lanai beds at a Venice home. Beds cleaned up, rock spread to depth and the edges left sharp. It's one of the best swaps for mulch that floats off every rainy season.", ["River rock", "White marble chip", "Lava and rainbow rock", "Landscape fabric"], href="contact.html?service=Rock%20beds%20%26%20hardscapes", alt="River rock bed installed by Blue Turtle Landworks in front of a Florida home")
+t += chap("02", "pv-drive", "Paver driveways <span class='s'>&amp; lanais</span>", "Driveways, walkways, patios and pool decks, laid by an installer with 20 years in the trade. Already have pavers that look tired? Ask about sealing.", ["Paver driveways", "Pool decks and lanais", "Walkways", "Paver sealing"], rev=True, href="pavers.html", cta="See pavers", alt="Paver driveway at a Southwest Florida home")
+town("Venice", "Rock, Gravel Driveways & Pavers in Venice FL | Delivery & Install | Blue Turtle Landworks",
+     "River rock, #57 stone, gravel driveways and pavers in Venice, FL. Delivered or fully installed by a local North Port crew. Call or text 941-370-3998.",
+     [("marble-modern", "Rock beds", "White stone beds at a modern Florida home"), ("rainbow-rock", "River rock", "Rock bed under palms with clean edging")],
+     "Rock, driveways &amp; pavers <span class='s'>in Venice, FL.</span>", "Decorative stone, gravel driveways and paver work, delivered or fully installed.", t,
+     [("Do you deliver river rock in Venice?", "Yes. River rock, #57 stone, white marble chip, shell, fill dirt and mulch, dropped in one spot or spread for you."),
+      ("Can you take the old mulch out first?", "Yes. We can clear the old mulch, lay fabric and put rock down in the same job."),
+      ("My neighborhood has an HOA. Does that matter?", "It can. Many Venice communities have rules on rock color, driveway material and edging. Check with yours first, and we'll work from what they approve."),
+      ("How do I get a price for Venice?", "Text the length, width and a photo to 941-370-3998. If you don't know how much you need, we'll do the math.")],
+     "Got a project <span class='s'>in Venice?</span>", "Send the size and a photo. You'll get one clear price for the material and the work.")
+
+t = fsv("v3d-gravel", "How a new gravel driveway is built: sod out, base packed, #57 stone on top")
+t += statement("Port Charlotte, Florida", "Quarter-acre lots, canals and a rainy season that finds every low spot. We build drives [[gravel-drive]] and parking pads that stay put when the water comes.")
+t += seq("Start to finish", "A drive that <span class='s'>stays put.</span>", [("Strip it", "Sod and soft topsoil come out so the stone has something firm to sit on."), ("Build the base", "Road base goes down in layers and gets packed tight."), ("Finish it", "#57 stone, shell or crushed concrete on top, leveled with clean edges.")])
+t += chap("01", "hero-delivery", "Room for the boat, <span class='s'>the RV, the work truck</span>", "Parking on the grass turns a side yard into ruts. A gravel pad inside your property line fixes that, and it costs less than paving it.", ["Side-yard parking pads", "Boat and RV pads", "Second driveways", "Shed pads"], href="contact.html?service=Driveways", alt="Dump trailer of gravel arriving at a Florida home")
+t += chap("02", "stockpiles", "Fill dirt <span class='s'>&amp; stone</span>", "Low spots that hold water, washed-out edges, beds that need rock. We bring the material and can spread it while we're there.", ["Fill dirt", "Topsoil", "#57 stone", "Road base"], rev=True, href="materials.html", cta="See materials", alt="Stockpiles of dirt and stone at sunset")
+town("Port Charlotte", "Gravel Driveways & Fill Dirt Delivery in Port Charlotte FL | Blue Turtle Landworks",
+     "Gravel driveways, parking pads, fill dirt and #57 stone in Port Charlotte, FL. Delivered or installed by a crew based next door in North Port. 941-370-3998.",
+     [("gravel-drive", "Gravel driveways", "Gravel driveway at a Southwest Florida home"), ("hero-delivery", "Delivery", "Dump trailer of gravel in a Florida neighborhood")],
+     "Gravel driveways &amp; fill dirt <span class='s'>in Port Charlotte, FL.</span>", "Driveways, parking pads and material delivery, from a crew right next door in North Port.", t,
+     [("Can you build a parking pad for my boat or RV?", "Yes, inside your property line. We strip the grass, pack a base and top it with stone. Check county and any deed rules on where you can park it."),
+      ("What about the part of the driveway by the road?", "The strip between your property line and the road usually belongs to the county, and work there, including the culvert, can need a permit. We build the private side and tell you up front what isn't ours to touch."),
+      ("Do you deliver fill dirt in Port Charlotte?", "Yes. Send the length, width and how deep the low spot is, and we'll work out how much you need."),
+      ("How soon can you get here?", "We're based in North Port, so Port Charlotte is a short run. Text 941-370-3998 for open days.")],
+     "Got a project <span class='s'>in Port Charlotte?</span>", "Send the size and a photo of the spot. We'll price the dig-out, the base and the stone together.", "Driveways")
+
+t = statement("Punta Gorda, Florida", "Out here a job can be a front bed, a pond bank or a quarter mile of road. [[stone-macro]] We bring the rock to match, from pea-size screenings to boulders.")
+t += chap("01", "real-57-lake", "Ponds, banks <span class='s'>&amp; washouts</span>", "We recently delivered a mixed load to a Punta Gorda property: riprap, boulders, river rock and screenings, all on one order. When a bank keeps washing out, heavy rock is what slows it down.", ["Riprap", "Boulders", "River rock", "Screenings"], href="boulders-riprap.html", cta="Boulders &amp; riprap", alt="Stone delivered beside water on a Southwest Florida property")
+t += fsv("v3d-repair", "How a rutted road is repaired: ruts cut, new rock spread, packed down")
+t += chap("02", "real-57-drop", "#57 stone, <span class='s'>dropped or spread</span>", "We've dropped #57 in Punta Gorda, too. Use it on a drive, around a barn or anywhere water sits. Tell us where the truck can get in and where you want the pile.", ["#57 stone", "Road base", "Crushed concrete", "Fill dirt"], rev=True, href="materials.html", cta="See materials", alt="Dump trailer unloading #57 stone")
+t += chap("03", "land-clearing", "Brush <span class='s'>&amp; overgrowth</span>", "Palmetto creeping in on the fence line or the back half of the lot? We clear it so you can use the land again.", ["Brush clearing", "Private road regrading", "Debris hauling"], href="land-clearing.html", cta="Land clearing", alt="Machine clearing palmetto and brush")
+town("Punta Gorda", "Riprap, Boulders, #57 Stone & Road Repair in Punta Gorda FL | Blue Turtle Landworks",
+     "Riprap, boulders, #57 stone, private road repair and brush clearing in Punta Gorda, FL, for homes, ranches and acreage. Call or text 941-370-3998.",
+     [("road-base-rural", "Acreage", "Gravel road on a rural Florida property"), ("hero-aerial", "Material", "Aerial view of material and equipment")],
+     "Stone, riprap &amp; road repair <span class='s'>in Punta Gorda, FL.</span>", "Material and machine work for homes, ranches and acreage.", t,
+     [("Do you deliver riprap and boulders in Punta Gorda?", "Yes. We can drop them or set them in place for you. Placement is priced with the job."),
+      ("Can you fix a private dirt or shell road?", "Yes. We cut down the ruts, bring in new rock and pack it. Private roads inside your property lines only."),
+      ("Do I need a permit for rock along the water?", "You might. Work along canals, ponds that connect to other water, and wetlands can need approval from the city, county or state. Check first, and we'll work from what's approved."),
+      ("Can you handle a mixed order?", "Yes. Tell us each material and roughly how much, and we'll put it on one quote.")],
+     "Got a project <span class='s'>in Punta Gorda?</span>", "Tell us the material, the rough amount and how we get in. Photos help.")
+
+t = statement("Englewood, Florida", "Sandy yards, salt air and shell driveways. [[in-shell]] Coastal properties call for simple materials that drain fast and look right near the water.")
+t += chap("01", "in-shell", "Shell <span class='s'>&amp; stone</span>", "Shell is the classic Gulf Coast look, and it's easy to top off when it thins out. Want something that moves around less? #57 over a packed base is the workhorse.", ["Washed shell", "#57 stone", "Crushed concrete", "Driveway top-offs"], href="contact.html?service=Material%20delivery", alt="Shell and stone walkway leading to a Florida entry")
+t += chap("02", "real-truck-drop", "Easy on <span class='s'>tight lots</span>", "Narrow side yards and short driveways don't leave much room. Text us a photo of the access and we'll plan the drop before we load. We can put a tarp down under the pile, too.", ["Tarp under the pile", "Drop where you point", "Spreading available"], rev=True, href="materials.html", cta="See materials", alt="Dump trailer unloading stone onto a tarp")
+t += band("dusk-finish", "Beds &amp; borders", "Rock beds that shrug off <span class='s'>summer rain.</span>", "Mulch washes away and fades. River rock, marble chip and lava rock stay put, and we can install them over fabric with a clean edge.")
+t += chap("03", "fire-pit", "Fire pits <span class='s'>&amp; patios</span>", "A stone fire pit on a gravel base, or a paver patio off the back door. Somewhere to sit when the sun goes down.", ["Fire pits", "Paver patios", "Walkways"], href="hardscapes.html", cta="Hardscapes", alt="Stone fire pit with chairs at dusk")
+town("Englewood", "Shell, Gravel & Rock Delivery in Englewood FL | Driveways & Rock Beds | Blue Turtle Landworks",
+     "Shell, #57 stone, river rock and mulch delivered in Englewood, FL. Shell and gravel driveways, rock beds and fire pits installed. Call or text 941-370-3998.",
+     [("dusk-finish", "Rock beds", "Rock beds lit at dusk at a Florida home"), ("hero-sunrise", "Delivery", "Delivery at sunrise")],
+     "Shell, stone &amp; rock beds <span class='s'>in Englewood, FL.</span>", "Coastal materials delivered to your driveway, or installed start to finish.", t,
+     [("Do you deliver shell in Englewood?", "Yes, along with #57 stone, river rock, marble chip, fill dirt and mulch."),
+      ("My shell driveway is getting thin. Can you just top it off?", "Usually, yes. If it's rutted or holding water, we'll regrade it first so the new shell doesn't sink into the same holes."),
+      ("Can you get into a narrow lot?", "Most of the time. Send a photo of the driveway, plus any low wires or branches, and we'll tell you where we can drop."),
+      ("How do I know how much I need?", "Send the length, width and how deep you want it. We'll do the math and give you one price.")],
+     "Got a project <span class='s'>in Englewood?</span>", "Send the size and a photo of the access. We'll tell you what fits and what it costs.")
+
+t = fsv("v3d-pavers", "How a paver patio is built, shown in 3D")
+t += statement("Sarasota, Florida", "The finish matters here. Straight lines, clean edges and stone [[in-marble]] that suits the house it sits in front of.")
+t += chap("01", "pv-patio", "Pavers, <span class='s'>done properly</span>", "Patios, pool decks, driveways and walkways, laid over a compacted base by an installer with 20 years in the trade. The base is what keeps them flat.", ["Paver patios", "Pool decks", "Driveways", "Sealing"], href="contact.html?service=Pavers", alt="Paver patio with pergola and seating")
+t += chap("02", "in-marble", "Decorative <span class='s'>stone</span>", "Bright marble chip for a modern front, river rock for something softer, black slate when you want contrast. Send a photo of the house and we'll suggest what suits it.", ["White marble chip", "River rock", "Black slate", "Salt and pepper granite"], rev=True, href="materials.html", cta="See materials", alt="White marble chip bed at a modern Florida home")
+t += chap("03", "real-57", "#57 stone <span class='s'>delivered</span>", "Small orders count. We recently ran a couple of yards of #57 up to a Sarasota home. If you only need enough for one bed or one drain, ask.", ["#57 stone", "Road base", "Fill dirt", "Mulch"], href="contact.html?service=Material%20delivery", alt="Dump trailer unloading #57 stone")
+town("Sarasota", "Pavers, Decorative Stone & #57 Delivery in Sarasota FL | Blue Turtle Landworks",
+     "Paver patios and driveways, white marble chip, river rock and #57 stone in Sarasota, FL. Delivered or installed. Call or text 941-370-3998.",
+     [("pv-drive", "Pavers", "Paver driveway at a gated Florida home"), ("marble-modern", "Decorative stone", "White stone beds at a modern home")],
+     "Pavers &amp; decorative stone <span class='s'>in Sarasota, FL.</span>", "Patios, driveways and stone beds with a clean finish. Material delivery, too.", t,
+     [("Do you install pavers in Sarasota?", "Yes. Patios, pool decks, driveways and walkways. Every paver job is quoted in person so the base, the edges and the layout are right."),
+      ("Is there a minimum for delivery?", "There's a delivery minimum, and it changes with distance and material. Text what you need and we'll give you the delivered price."),
+      ("Which stone looks best with a white or gray house?", "White marble chip keeps it bright. Black slate or salt and pepper granite gives you contrast."),
+      ("Do paver jobs need a permit?", "Some do, depending on the city or county and the size of the job. HOAs often have rules too. We'll go over it with you before any work starts.")],
+     "Got a project <span class='s'>in Sarasota?</span>", "Tell us what you're picturing and send a photo of the space.", "Pavers")
+
 # ------------------------------------------------------------------ HARDSCAPES
 hard = hero([("marble-modern", "Rock beds &amp; hardscapes", "White marble chip beds at a modern home"), ("crimson-stone", "Decorative stone", "Crimson and lava stone bed"), ("fire-pit", "Fire pits", "Stone fire pit at dusk")],
             "Rock beds &amp; hardscapes", "Rock beds, shed pads <span class='s'>&amp; fire pits.</span>", "Rock bed installs, shed pads and fire pits, built on fabric and base with borders that stay crisp.", full=False)
@@ -541,7 +623,7 @@ contact = hero([("hero-aerial", "Request an estimate", "Aerial view of a gravel 
 contact += form_section("Estimate request", "Tell us <span class='s'>about the job.</span>", "Text a photo to the number below if that's easier. Serving " + ", ".join(AREAS) + ".")
 page("contact.html", "Request an Estimate | Blue Turtle Landworks, Southwest Florida",
      "Request an estimate for material delivery, land clearing, pavers, driveways, hardscapes, debris hauling or lawn care in Southwest Florida. Call or text 941-370-3998.", contact, form=True)
-pages = ["", "services", "materials", "gravel-driveways", "driveway-repair", "driveways", "skid-steer", "boulders-riprap", "land-clearing", "pavers", "hardscapes", "junk-removal", "lawn-care", "work", "about", "contact"]
+pages = ["", "services", "materials", "gravel-driveways", "driveway-repair", "driveways", "skid-steer", "boulders-riprap", "land-clearing", "pavers", "hardscapes", "junk-removal", "lawn-care", "work", "about", "contact", "venice-fl", "port-charlotte-fl", "punta-gorda-fl", "englewood-fl", "sarasota-fl"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{p + '.html' if p else ''}</loc></url>\n" for p in pages) + "</urlset>\n")
 (OUT / "robots.txt").write_text(f"User-agent: *\nDisallow: /_source/\n\nSitemap: {SITE}/sitemap.xml\n")
 print("built v2")
